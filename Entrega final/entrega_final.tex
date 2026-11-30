@@ -79,21 +79,14 @@ El reciente acuerdo que asumió META acerca de la adicción a las redes sociales
 \newpage
 \section{Objetivos}
 \begin{itemize}
-\item Desarrollar un clasificador basado en indicadores físicos y comportamentales de fácil medición para la detección preliminar del riesgo de uso problemático de internet en niños y adolescentes, como apoyo a la activación de protocolos de evaluación clínica y atención especializada
+\item Desarrollar un clasificador basado en indicadores físicos y comportamentales de fácil medición para la detección preliminar del riesgo de uso problemático de internet en niños y adolescentes, como apoyo a la activación de protocolos de evaluación clínica y atención especializada.
 \end{itemize}
 
-\begin{itemize}
-\item Estudiar la caracterización de uso indebido del internet como una adicción de tipo comportamental.
-\item Evaluar las consecuencias estudiadas de la adicción al internet en menores, analizando los diferentes estadíos en escuela primaria, adolescentes e incluso la participación en la entrada a la educación superior.
-\item Analizar los datos de alta medición y definir tanto matemáticamente como desde la psicología qué indicadores pueden tener relevancia en la detección preliminar de una posible adicción al internet.
-\item Desarrollar un clasificador basado en indicadores físicos y comportamentales de fácil medición para la detección preliminar del riesgo de uso problemático de internet en niños y adolescentes, como apoyo a la activación de protocolos de evaluación clínica y atención especializada
-\item Proponer estrategias de uso del clasificador que permita involucrarlo en medios que fomenten una ágil detección, tales como su implementación y uso posible en colegios.
-
-\end{itemize}
 \subsection{Objetivos específicos}
 \begin{itemize}
+\item Estudiar la caracterización de uso indebido del internet como una adicción de tipo comportamental.
 \item Caracterizar el uso problemático de internet como una posible adicción de tipo conductual, considerando sus consecuencias físicas, psicológicas y académicas en menores de edad, desde la educación primaria hasta la adolescencia y la transición a la educación superior. 
-\item Identificar los indicadores físicos y conductuales de fácil medición, con mayor relevancia matemática y psicológica, para la detección preliminar del riesgo de uso problemático de internet, a partir de la evidencia científica y de los datos disponibles.
+\item Identificar los indicadores físicos, conductuales y de sueño de fácil medición, con mayor relevancia matemática y psicológica, para la detección preliminar del riesgo de uso problemático de internet, a partir de la evidencia científica y de los datos disponibles.
 \item Diseñar un clasificador ágil basado en los indicadores seleccionados, orientado a la detección preliminar del riesgo de uso problemático de internet y a su posible aplicación en entornos educativos, como herramienta de apoyo para la orientación de protocolos de evaluación clínica y atención especializada
 
 \end{itemize}
@@ -262,73 +255,328 @@ aprovechan indicadores físicos de bajo costo como señal temprana.};
 ¿Es posible clasificar mediante modelos de IA de forma preliminar si un menor desarrolla una adicción al internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener?
 
 
-\section{Cronograma}
+\newpage
 
-%\begin{landscape}
-\begin{center}
-\large\textbf{CRONOGRAMA DE ACTIVIDADES}\\[0.2cm]
-\small Estudio de clasificación del uso problemático del internet en menores \\[0.4cm]
 
-\begin{ganttchart}[
-    vgrid, hgrid,
-    x unit=1.2cm, % Ancho de cada semana
-    y unit title=0.7cm,
-    y unit chart=0.6cm,
-    title height=1,
-    title label font=\bfseries\small,
-    bar/.style={fill=blue!70!black}, % Color azul de tus actividades
-    bar height=0.6,
-    group right shift=0, group top shift=0.6, group height=.2,
-    milestone/.style={fill=red, draw=red, shape=diamond}, % Hitos rojos
-    milestone label font=\bfseries\color{red}\small
-    ]{1}{9}
-    
-    % --- Encabezados de meses y semanas ---
-    \gantttitle{OCTUBRE (1 -- 31)}{4}
-    \gantttitle{NOVIEMBRE (1 -- 30)}{4}
-    \gantttitle{DIC.}{1} \\
-    \gantttitle{Sem. 1}{1} \gantttitle{Sem. 2}{1} \gantttitle{Sem. 3}{1} \gantttitle{Sem. 4}{1}
-    \gantttitle{Sem. 5}{1} \gantttitle{Sem. 6}{1} \gantttitle{Sem. 7}{1} \gantttitle{Sem. 8}{1}
-    \gantttitle{Sem. 9}{1} \\
+%--------------------------------------------------------------------------------------------------------
+\section{Análisis exploratorio de
+datos}\label{anuxe1lisis-exploratorio-de-datos}
 
-    % --- FASE 1 ---
-    \ganttgroup{1. Análisis y enunciado del problema}{1}{2} \\
-    \ganttbar{1.1 Investigación de fondo}{1}{1} \\
-    \ganttbar{1.2 Identificación de problemas clave}{1}{1} \\
-    \ganttbar{1.3 Síntesis del problema principal}{2}{2} \\
-    \ganttbar{1.4 Revisión y retroalimentación}{2}{2} \\
-    
-    % --- FASE 2 ---
-    \ganttgroup{2. Construcción del árbol de problemas}{2}{3} \\
-    \ganttbar{2.1 Preparación e identificación...}{2}{3} \\
-    \ganttbar{2.2 Identificación de causas raíz}{2}{2} \\
-    \ganttbar{2.3 Identificación de efectos}{2}{3} \\
-    \ganttbar{2.4 Diseño y reflexión del árbol}{2}{3} \\
-    
-    % --- HITO 1 ---
-    \ganttmilestone{PRIMERA ENTREGA}{4} \\ %[0.2cm]
-    
-    % --- FASE 3 ---
-    \ganttgroup{3. Planteamiento de objetivos}{3}{5} \\
-    \ganttbar{3.1 Comprensión del propósito...}{3}{4} \\
-    \ganttbar{3.2 Formulación de objetivos}{3}{4} \\
-    \ganttbar{3.3 Redacción y revisión}{4}{5} \\
-    \ganttbar{3.4 Reflexión final}{4}{5} \\
-    
-    % --- FASE 4 ---
-    \ganttgroup{4. Diseño de la metodología}{5}{9} \\
-    \ganttbar{4.1 Estructura metodología IA}{5}{9} \\
-    \ganttbar{4.2 Recopilación de datos}{6}{9} \\
-    \ganttbar{4.3 Entrenamiento del modelo}{7}{9} \\
-    \ganttbar{4.4 Evaluación del modelo}{8}{9} \\
-    \ganttbar{4.5 Validación clínica (opcional)}{8}{9} \\
-    
-    % --- HITO FINAL ---
-    \ganttmilestone{ENTREGA FINAL}{9}
+En el presente documento se cuenta la estructura y la forma general de
+los datos obtenidos sobre el uso problemático de internet en niños y
+adolescentes. Se presentan las variables conocidas, y se explora su
+distribución general y posible influencia sobre el criterio ``Severity
+Impairment Index'' a partir de ahora ``sii''.
 
-\end{ganttchart}
-\end{center}
-%\end{landscape}
+Finalmente se estudia de forma preliminar, que tipo de datos tienen una
+mayor influencia a la hora de clasificar de forma apropiada la severidad
+del uso inapropiado. La selección de estas variables tiene en cuenta
+tanto su análisis exploratorio de sus datos como también la teoría
+presentada en el informe anterior que trataba de forma detallada los
+cambios de comportamiento asociados a una posible adicción.
+
+Buscando responder a la pregunta Smart: ¿Es posible clasificar mediante
+modelos de IA de forma preliminar si un menor desarrolla una adicción al
+internet a partir de medidas físicas, conductuales y de sueño fáciles de
+obtener?
+
+\subsection{Hipótesis}\label{hipuxf3tesis}
+
+\begin{itemize}
+\item
+  Existe una relación entre los indicadores físicos y el desarrollo de
+  uso problemático de internet.
+\item
+  Existe una relación entre las alteraciones del sueño y el uso
+  problemático del internet.
+\end{itemize}
+
+\section{Los datos}\label{los-datos}
+
+Se trabajó con los datos del Healthy Brain Network del Child Mind
+Institute, publicados en la competencia de Kaggle sobre uso problemático
+de internet en niños y adolescentes. El archivo de entrenamiento tiene
+3.960 menores de 5 a 22 años (edad promedio de 10,4 años) con mediciones
+físicas, cuestionarios y datos demográficos. Estos datos tabulares
+contienen también para 996 de los participantes, el registro de un
+acelerómetro con la capacidad de registrar cada minuto movimiento,
+ángulo, luz y registrarlo teniendo en cuenta hora y fecha exacta.
+Utilizando esta información, se generó una base de datos enriquecida que
+agrega de forma agrupada la información pertinente registrada por el
+dispositivo para los participantes asignados.
+
+La variable objetivo a predecir es el índice ``sii'', que tiene cuatro
+clases: 0 ninguno, 1 severidad leve, 2 moderado y 3 severo. De los 3.960
+menores, 1.224 (31 \%) no tienen una etiqueta ``sii'' asignada, por lo
+cual de forma directa estos datos no pueden ser utilizados para realizar
+un modelo de aprendizaje supervisado, dejando de forma inicial tan solo
+2.736 registros. Cabe resaltar que es posible explorar en la futura
+modelación la posibilidad de asignar estas clases por medio de modelos
+de aprendizaje no supervisado, con el objetivo de incrementar las
+métricas de los posibles modelos. Por otra parte, los registros de
+Kaggle, separan datos de entrenamiento y datos de prueba. Sin embargo,
+los datos de prueba sugeridos no tienen etiqueta ``sii'', por lo cual
+los protocolos de evaluación se realizarán por completo sobre el
+conjunto inicial designado como ``train'' por Kaggle.
+
+\section{Análisis}\label{anuxe1lisis}
+
+\subsection{Clases desbalanceadas}\label{clases-desbalanceadas}
+
+El 58,3 \% de los menores está en el nivel 0, el 26,7 \% en el 1, el
+13,8 \% en el 2 y solo el 1,2 \% (34 menores) en el nivel 3. Un modelo
+baseline que asigna siempre a la clase ``0'' acertaría casi 6 de cada 10
+veces, por lo cual es importante la verificación de métricas adicionales
+a la exactitud, especialmente asociadas a las clases de mayor severidad.
+Además, como solo hay 34 registros de clase 3, esa clase es la más
+difícil de evaluar: en las tablas se reporta el recall de los niveles 2
+y 3 juntos y, aparte, en la sección 5.1 el recall de la clase 3 sola.
+
+\includegraphics[width=4.9in,height=2.695in]{./media/image1.png}
+
+Figura 1. Distribución del sii entre los menores con etiqueta.
+
+\subsection{El ``sii'' se calcula a partir del
+PCIAT}\label{el-sii-se-calcula-a-partir-del-pciat}
+
+El ``sii'' no es una medición independiente: sale de sumar las
+respuestas del cuestionario PCIAT, y sus niveles son rangos exactos de
+ese puntaje total (0 a 30 es ninguno, 31 a 49 leve, 50 a 79 moderado y
+80 o más severo). Por eso las 22 columnas del PCIAT no pueden usarse
+como variables predictoras, ya que no son datos conocidos a priori para
+generar una clasificación, en otras palabras, son variables que
+generarían ``data leakage''. A modo de confirmación, el archivo de
+prueba de Kaggle no incluye tampoco estas columnas, lo cual confirma que
+no tendría sentido utilizarla como variable predictora.
+
+\subsection{La edad confunde buena parte de las demás
+variables}\label{la-edad-confunde-buena-parte-de-las-demuxe1s-variables}
+
+La edad es una variable conocida que tiene una asociación con el
+``sii'', al observar grupos de edad y observar el índice de severidad.
+Se puede evidenciar que las clases de mayor severidad, o bien aparecen o
+se incrementan en la proporción de los grupos de edades superiores. Un
+ejemplo es la comparación del grupo de edad entre los ``5-7 años'' con
+el grupo mayor entre ``17-22 años''. En el primer grupo la clase
+dominantes es la clase 0 o más sana, sin embargo, en el grupo de mayor
+edad, la proporción de la clase 0 disminuye y aumentan las clases de
+mayor severidad. De esta observación se puede inferir que el análisis
+por grupos de edad ofrece información para la correcta clasificación de
+las clases de severidad.
+
+\includegraphics[width=4.9in,height=2.695in]{./media/image2.png}
+
+Figura 2. Composición del sii por grupo de edad.
+
+Así mismo, al contrastar las variables de aptitud física (altura, peso,
+resistencia física, índice de masa corporal y contenido mineral óseo),
+se observa que, de forma aislada, parecen influir en la clasificación de
+las clases ``sii''. Sin embargo, al considerar los grupos de edad, la
+capacidad de clasificación de cada una de estas variables disminuye, lo
+que sugiere que es la edad, en realidad, la que aporta el criterio de
+clasificación.
+
+Es necesario resaltar que la comparación que se muestra en la figura 3
+utiliza como criterio de comparación la correlación de Spearman que, si
+bien puede capturar relaciones no lineales, asume monotonía. Por lo
+tanto, si bien se puede inferir que la edad agrupa las variables
+físicas, en la modelación pueden encontrarse relaciones no monótonas con
+las variables descartadas que aporten criterio de clasificación
+
+\includegraphics[width=6.49886in,height=4.67105in]{./media/image3.png}
+
+\subsection{Correlación con el ``sii'' antes y después de
+controlar la edad (las 13 variables con mayor correlación parcial)3.4
+Las variables de
+sueño}\label{figura-3.-correlaciuxf3n-con-el-sii-antes-y-despuuxe9s-de-controlar-la-edad-las-13-variables-con-mayor-correlaciuxf3n-parcial3.4-las-variables-de-sueuxf1o}
+
+Como se observa de la revisión teórica, en las alteraciones severas de
+la conducta, como el uso excesivo de internet, el cambio en los patrones
+de sueño es un criterio de alta importancia. Por ello, se examinaron las
+variables de la base de datos que evalúan el sueño. Como muestra la
+figura 4, las clases de mayor severidad se concentran en los puntajes
+más altos de trastorno del sueño. Este comportamiento es esperable y
+consistente con la teoría, por lo que resulta pertinente incluir la
+variable que mide un posible trastorno del sueño en la clasificación del
+``sii''.
+
+Figura 4. Gráfico de cajas y bigotes para la medición del puntaje total
+de trastornos de sueño
+
+\subsection{Horas de uso de
+internet}\label{horas-de-uso-de-internet}
+
+Otro criterio evaluado en la revisión bibliográfica se refiere a la
+magnitud de la actividad en la que se sospecha una adicción, si bien el
+uso indebido o excesivo no equivale directamente a una posible adicción,
+si es posible utilizar algunos criterios como posibles indicadores. Dado
+que se busca clasificar un índice de severidad asociado al uso excesivo
+del internet, resulta natural observar el tiempo total de exposición.
+
+El tiempo de uso no está medido en horas exactas sino en cuatro
+categorías que reportan el menor o su familia: menos de 1 hora al día,
+cerca de 1 hora, cerca de 2 horas y más de 3 horas. Similar a como se
+observa en la edad, a mayor exposición al internet se incrementa la
+proporción de las clases de mayor severidad: el porcentaje de menores
+con nivel 2 o 3 pasa de 6,5 \% entre quienes usan menos de 1 hora a 37,8
+\% entre quienes usan más de 3 horas (Figura 5). Esto es consistente con
+la teoría y natural para tener en cuenta en la correcta clasificación.
+
+\includegraphics[width=6.5in,height=3.575in]{./media/image4.jpeg}
+
+Figura 5. Porcentaje de menores con sii en nivel 2 o 3, según el tiempo
+diario frente a una pantalla (categoría reportada).
+
+
+
+\subsection{Los datos faltantes no son
+aleatorios}\label{los-datos-faltantes-no-son-aleatorios}
+
+De las 65 variables que podrían servir como predictoras, 20 tienen más
+de la mitad de los datos vacíos y 10 más del 75 \%. Buena parte de esos
+vacíos tiene explicación: el cuestionario de actividad para niños
+(PAQ\_C) solo se aplicó entre los 8 y 13 años y el de adolescentes
+(PAQ\_A) casi solo desde los 14, y la prueba de resistencia en cinta
+solo se hizo a menores de 14 años. Es decir que son vacíos que dependen
+de la edad y del instrumento, no descuidos al azar. Así mismo, el
+acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el nivel 3
+tiene 10 casos.
+
+\includegraphics[width=5in,height=3.06452in]{./media/image5.png}
+
+Figura 6. Porcentaje de menores con dato en cada bloque de variables,
+por grupo de edad.
+
+El acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el
+nivel 3 tiene 10 casos.
+
+\subsection{Calidad de los datos}\label{calidad-de-los-datos}
+
+Se encontraron valores que en realidad son datos errados: un puntaje
+CGAS de 999 y ceros en el IMC (7 casos), en el peso (61) y en la presión
+arterial (1 caso). Estos datos es necesario tratarlos como datos
+faltantes para una futura modelación. También hay 190 filas casi vacías
+(con 3 columnas llenas) que no tienen ``sii'', y 300 menores con
+etiqueta que tienen más del 70 \% de las variables vacías. La estatura y
+el peso están en medición imperial (el IMC reportado coincide con la
+fórmula en esas unidades). Por último, las variables de bioimpedancia
+son muy redundantes entre sí: 14 de sus 91 pares tienen una correlación
+mayor a 0,95. Esto sugiere que, en caso de incluirlas, debe elegirse
+cuál de ellas genera una mejor clasificación.
+
+\includegraphics[width=6.5in,height=5.125in]{./media/image6.png}
+
+Figura 7. Correlación entre las variables de bioimpedancia (BIA).
+
+\subsection{Sexo}\label{sexo}
+
+El sexo (codificado 0 y 1) se relaciona con el ``sii'' de forma
+estadísticamente significativa (chi-cuadrado de 27,6, p menor a 0,001).
+En el sexo con código 0, el 17,4 \% de los menores está en el nivel 2 o
+3, frente al 11,0 \% en el código 1. Hay que tener en cuenta que el
+grupo con código 0 es más numeroso (1.739 frente a 997).
+
+\includegraphics[width=4.7in,height=2.66333in]{./media/image7.png}
+
+Figura 8. Porcentaje de menores en cada nivel de sii, según el sexo.
+
+\subsection{Datos acelerómetro}\label{datos-aceleruxf3metro}
+
+Para 996 participantes adicionalmente se cuenta con un registro de un
+acelerómetro que portaron en su muñeca por un tiempo determinado.
+
+Inicialmente solo se obtienen los datos tabulares de cuestionarios, sin
+embargo, es importante integrar la información del acelerómetro de
+muñeca, para ello se crearon nuevas columnas con los siguientes
+criterios a partir de las variables:
+
+\begin{itemize}
+\item
+  enmo: representa movimiento total (en los ejes X,Y,Z).
+\item
+  time\_of\_day: el registro del momento del día de la información, es
+  importante para separar actividades diurnas de trasnocho.
+\item
+  anglez: el ángulo en que se encuentra el dispositivo de la muñeca,
+  sirve para detectar sueño vs actividad con celular en las noches.
+\item
+  light: detecta luz, en el día queremos actividad, en la noche nos
+  sirve para detectar luz de pantallas.
+\item
+  weekday: el día se la semana de la medición, puede ser de importancia
+  discriminar días escolares de fines de semana.
+\item
+  quarter: corresponde al trimestre de las mediciones.
+\end{itemize}
+
+Usando estos datos se generan las siguientes columnas:
+
+\begin{itemize}
+\item
+  enmo\_general\_semana: promedio de movimiento general todo el día
+  entre semana.
+\item
+  enmo\_general\_fin\_de\_semana: promedio de movimiento general todo el
+  día en sábado y domingo.
+\item
+  enmo\_madrugada: promedio de movimiento en horas de la noche (12am a
+  5am), nuestro objetivo es detectar trasnocho.
+\item
+  enmo\_libre: promedio de actividad en horas libres (3pm que finaliza
+  el horario escolar a 10pm)
+\item
+  anglez\_madrugada: cambios de la medición en las horas que se esperan
+  de sueño (esperamos poca actividad, muchos cambios de ángulo sugieren
+  uso de celular)
+\item
+  light\_dia: promedio de luz recibido en horas del día (7am a 6pm)
+\item
+  light\_madrugada: promedio de luz entre 12am y 5am, sugiere exposición
+  a luz de pantalla en la madrugada.
+\end{itemize}
+
+Consideración de estaciones: debido a que es poco probable que un
+participante use el dispositivo un año completo, no se consideran
+inicialmente las estaciones. En caso que el análisis lo requiera más
+adelante es posible tener en cuenta este criterio.
+
+Finalmente, al verificar la alta cantidad de datos faltantes en la
+madrugada se puede tabular la siguiente gráfica
+
+\includegraphics[width=6.5in,height=3.125in]{./media/image8.png}
+
+Figura 9. Correlación parcial con el sii de las variables del
+acelerómetro, controlando la edad (madrugada en naranja y día en azul).
+
+Es importante resaltar que existen menos registros en la madrugada que
+pueden ser explicados mediante la posibilidad que el menor no use el
+dispositivo en la noche. Sin embargo, la medición de actividad ``enmo''
+parece ser de importancia, si bien se observa un índice bastante débil
+es necesario tener en cuenta que tan solo son 996 participantes los que
+tienen este tipo de registros, así mismo, se espera una relación entre
+la actividad y el uso indebido del internet, especialmente en caso de
+sedentarismo.
+
+\newpage
+\section{Propuesta modelación}
+Teniendo en cuenta la naturaleza de los datos estudiada anteriormente, que incluye un severo desbalance de clases y un subconjunto de datos que poseen una gran proporsión de datos adicionales planteados por el acelerómetro, proponemos las siguientes consideraciones:
+\begin{itemize} 
+\item Modelación con las 4 clases propuestas, utilizando una separación estratificada entre los subconjuntos de entrenamiento y prueba utilizando los 2736 registros etiquetados.
+\item Modelación binaria, donde se identifica una clase sin criterio de alarma como clase 0 y una clase 1 que agrupa todos los indices distintos de severidad. Utiliza una partición estratificada pero disminuye considerablemente el desbalance de clases. Utiliza los 2736 registros etiquedados.
+\item Modelación con las 4 clases propuestas utilizando únicamente los 996 registros con información proporsionada por el acelerómetro.
+\item Modelación binaria, donde se identifica una clase sin criterio de alarma como clase 0 y una clase 1 que agrupa todos los indices distintos de severidad. Utiliza una partición estratificada pero disminuye considerablemente el desbalance de clase. Utiliza únicamente los 996 registros con información proporsionada por el acelerómetro.
+\end{itemize}
+
+Es importante resaltar que el objetivo de la reclasificación en una forma binaria es atacar el desbalance de clases encontrado en el análisis exploratorio de datos. Con esta aproximación la clase 0 incluiría el $58.3\%$ de los datos y la clase 1 el $41.7\%$, si bien las clases permanecen desbalanceadas es posible utilizando esta estrategia diferenciar con mayor exito ambas clases frente a la aproximación inicial multiclase. Igualmente, debido a que los registros que incluyen información por el acelerometro es de menos de la tercera parte de la muestra, al evaluar la totaliadad no es posible realizar ningún nivel de imputación apropiada para tal cantidad de información, por ello se considera una mejor estrategia para evaluar si efectivamente la información proporsionada por el acelerómetro incrementa la capacidad de clasificación: evaluar únicamente la muestra que posee dicha información. En caso que los resultados superen a los del modelo total sería posible resaltar la importancia del uso de este dispositivo para mejorar la calidad de los datos.
+
+\subsection{Modelación multiclase con todos los datos etiquetados}
+\subsection{Modelación binaria con todos los datos etiquetados}
+\subsection{Modelación multiclase con solo los datos con registro acelerómetro}
+\subsection{Modelación binaria con solo los datos con registro acelerómetro}
+
+\newpage
+\section{Conclusiones}
+
 
 \newpage
 \bibliographystyle{unsrtnat} % Ordena las referencias por aparición (1, 2, 3...)

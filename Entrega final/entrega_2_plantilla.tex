@@ -92,7 +92,7 @@ Artificial Aplicada, Universidad Icesi
 
 Noviembre de 2026
 
-\section{1. Análisis exploratorio de
+\section{Análisis exploratorio de
 datos}\label{anuxe1lisis-exploratorio-de-datos}
 
 En el presente documento se cuenta la estructura y la forma general de
@@ -124,7 +124,7 @@ obtener?
   problemático del internet.
 \end{itemize}
 
-\section{2. Los datos}\label{los-datos}
+\section{Los datos}\label{los-datos}
 
 Se trabajó con los datos del Healthy Brain Network del Child Mind
 Institute, publicados en la competencia de Kaggle sobre uso problemático
@@ -152,9 +152,9 @@ los datos de prueba sugeridos no tienen etiqueta ``sii'', por lo cual
 los protocolos de evaluación se realizarán por completo sobre el
 conjunto inicial designado como ``train'' por Kaggle.
 
-\section{3. Análisis}\label{anuxe1lisis}
+\section{Análisis}\label{anuxe1lisis}
 
-\subsection{3.1 Clases desbalanceadas}\label{clases-desbalanceadas}
+\subsection{Clases desbalanceadas}\label{clases-desbalanceadas}
 
 El 58,3 \% de los menores está en el nivel 0, el 26,7 \% en el 1, el
 13,8 \% en el 2 y solo el 1,2 \% (34 menores) en el nivel 3. Un modelo
@@ -169,7 +169,7 @@ y 3 juntos y, aparte, en la sección 5.1 el recall de la clase 3 sola.
 
 Figura 1. Distribución del sii entre los menores con etiqueta.
 
-\subsection{3.2 El ``sii'' se calcula a partir del
+\subsection{El ``sii'' se calcula a partir del
 PCIAT}\label{el-sii-se-calcula-a-partir-del-pciat}
 
 El ``sii'' no es una medición independiente: sale de sumar las
@@ -182,7 +182,7 @@ generarían ``data leakage''. A modo de confirmación, el archivo de
 prueba de Kaggle no incluye tampoco estas columnas, lo cual confirma que
 no tendría sentido utilizarla como variable predictora.
 
-\subsection{3.3 La edad confunde buena parte de las demás
+\subsection{La edad confunde buena parte de las demás
 variables}\label{la-edad-confunde-buena-parte-de-las-demuxe1s-variables}
 
 La edad es una variable conocida que tiene una asociación con el
@@ -218,7 +218,7 @@ las variables descartadas que aporten criterio de clasificación
 
 \includegraphics[width=6.49886in,height=4.67105in]{./media/image3.png}
 
-\subsection{Figura 3. Correlación con el ``sii'' antes y después de
+\subsection{Correlación con el ``sii'' antes y después de
 controlar la edad (las 13 variables con mayor correlación parcial)3.4
 Las variables de
 sueño}\label{figura-3.-correlaciuxf3n-con-el-sii-antes-y-despuuxe9s-de-controlar-la-edad-las-13-variables-con-mayor-correlaciuxf3n-parcial3.4-las-variables-de-sueuxf1o}
@@ -236,7 +236,7 @@ variable que mide un posible trastorno del sueño en la clasificación del
 Figura 4. Gráfico de cajas y bigotes para la medición del puntaje total
 de trastornos de sueño
 
-\subsection{3.5 Horas de uso de
+\subsection{Horas de uso de
 internet}\label{horas-de-uso-de-internet}
 
 Otro criterio evaluado en la revisión bibliográfica se refiere a la
@@ -260,9 +260,9 @@ la teoría y natural para tener en cuenta en la correcta clasificación.
 Figura 5. Porcentaje de menores con sii en nivel 2 o 3, según el tiempo
 diario frente a una pantalla (categoría reportada).
 
-\subsection{}\label{section}
 
-\subsection{3.6 Los datos faltantes no son
+
+\subsection{Los datos faltantes no son
 aleatorios}\label{los-datos-faltantes-no-son-aleatorios}
 
 De las 65 variables que podrían servir como predictoras, 20 tienen más
@@ -283,7 +283,7 @@ por grupo de edad.
 El acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el
 nivel 3 tiene 10 casos.
 
-\subsection{3.7 Calidad de los datos}\label{calidad-de-los-datos}
+\subsection{Calidad de los datos}\label{calidad-de-los-datos}
 
 Se encontraron valores que en realidad son datos errados: un puntaje
 CGAS de 999 y ceros en el IMC (7 casos), en el peso (61) y en la presión
@@ -301,7 +301,7 @@ cuál de ellas genera una mejor clasificación.
 
 Figura 7. Correlación entre las variables de bioimpedancia (BIA).
 
-\subsection{3.8 Sexo}\label{sexo}
+\subsection{Sexo}\label{sexo}
 
 El sexo (codificado 0 y 1) se relaciona con el ``sii'' de forma
 estadísticamente significativa (chi-cuadrado de 27,6, p menor a 0,001).
@@ -313,7 +313,7 @@ grupo con código 0 es más numeroso (1.739 frente a 997).
 
 Figura 8. Porcentaje de menores en cada nivel de sii, según el sexo.
 
-\subsection{3.9 Datos acelerómetro}\label{datos-aceleruxf3metro}
+\subsection{Datos acelerómetro}\label{datos-aceleruxf3metro}
 
 Para 996 participantes adicionalmente se cuenta con un registro de un
 acelerómetro que portaron en su muñeca por un tiempo determinado.
