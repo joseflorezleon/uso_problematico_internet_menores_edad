@@ -1,0 +1,702 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{Uso problemático de internet en niños y adolescentes}
+
+Entrega 2: observaciones, selección de modelos y resultados preliminares
+
+Rafael Santiago Bedoya, Jose Ricardo Florez, Wilson Andres Panesso y
+Angie Gisselle Perez
+
+Proyecto I de Innovación Tecnológica en IA, Maestría en Inteligencia
+Artificial Aplicada, Universidad Icesi
+
+Noviembre de 2026
+
+\section{1. Análisis exploratorio de
+datos}\label{anuxe1lisis-exploratorio-de-datos}
+
+En el presente documento se cuenta la estructura y la forma general de
+los datos obtenidos sobre el uso problemático de internet en niños y
+adolescentes. Se presentan las variables conocidas, y se explora su
+distribución general y posible influencia sobre el criterio ``Severity
+Impairment Index'' a partir de ahora ``sii''.
+
+Finalmente se estudia de forma preliminar, que tipo de datos tienen una
+mayor influencia a la hora de clasificar de forma apropiada la severidad
+del uso inapropiado. La selección de estas variables tiene en cuenta
+tanto su análisis exploratorio de sus datos como también la teoría
+presentada en el informe anterior que trataba de forma detallada los
+cambios de comportamiento asociados a una posible adicción.
+
+Buscando responder a la pregunta Smart: ¿Es posible clasificar mediante
+modelos de IA de forma preliminar si un menor desarrolla una adicción al
+internet a partir de medidas físicas, conductuales y de sueño fáciles de
+obtener?
+
+\subsection{Hipótesis}\label{hipuxf3tesis}
+
+\begin{itemize}
+\item
+  Existe una relación entre los indicadores físicos y el desarrollo de
+  uso problemático de internet.
+\item
+  Existe una relación entre las alteraciones del sueño y el uso
+  problemático del internet.
+\end{itemize}
+
+\section{2. Los datos}\label{los-datos}
+
+Se trabajó con los datos del Healthy Brain Network del Child Mind
+Institute, publicados en la competencia de Kaggle sobre uso problemático
+de internet en niños y adolescentes. El archivo de entrenamiento tiene
+3.960 menores de 5 a 22 años (edad promedio de 10,4 años) con mediciones
+físicas, cuestionarios y datos demográficos. Estos datos tabulares
+contienen también para 996 de los participantes, el registro de un
+acelerómetro con la capacidad de registrar cada minuto movimiento,
+ángulo, luz y registrarlo teniendo en cuenta hora y fecha exacta.
+Utilizando esta información, se generó una base de datos enriquecida que
+agrega de forma agrupada la información pertinente registrada por el
+dispositivo para los participantes asignados.
+
+La variable objetivo a predecir es el índice ``sii'', que tiene cuatro
+clases: 0 ninguno, 1 severidad leve, 2 moderado y 3 severo. De los 3.960
+menores, 1.224 (31 \%) no tienen una etiqueta ``sii'' asignada, por lo
+cual de forma directa estos datos no pueden ser utilizados para realizar
+un modelo de aprendizaje supervisado, dejando de forma inicial tan solo
+2.736 registros. Cabe resaltar que es posible explorar en la futura
+modelación la posibilidad de asignar estas clases por medio de modelos
+de aprendizaje no supervisado, con el objetivo de incrementar las
+métricas de los posibles modelos. Por otra parte, los registros de
+Kaggle, separan datos de entrenamiento y datos de prueba. Sin embargo,
+los datos de prueba sugeridos no tienen etiqueta ``sii'', por lo cual
+los protocolos de evaluación se realizarán por completo sobre el
+conjunto inicial designado como ``train'' por Kaggle.
+
+\section{3. Análisis}\label{anuxe1lisis}
+
+\subsection{3.1 Clases desbalanceadas}\label{clases-desbalanceadas}
+
+El 58,3 \% de los menores está en el nivel 0, el 26,7 \% en el 1, el
+13,8 \% en el 2 y solo el 1,2 \% (34 menores) en el nivel 3. Un modelo
+baseline que asigna siempre a la clase ``0'' acertaría casi 6 de cada 10
+veces, por lo cual es importante la verificación de métricas adicionales
+a la exactitud, especialmente asociadas a las clases de mayor severidad.
+Además, como solo hay 34 registros de clase 3, esa clase es la más
+difícil de evaluar: en las tablas se reporta el recall de los niveles 2
+y 3 juntos y, aparte, en la sección 5.1 el recall de la clase 3 sola.
+
+\includegraphics[width=4.9in,height=2.695in]{./media/image1.png}
+
+Figura 1. Distribución del sii entre los menores con etiqueta.
+
+\subsection{3.2 El ``sii'' se calcula a partir del
+PCIAT}\label{el-sii-se-calcula-a-partir-del-pciat}
+
+El ``sii'' no es una medición independiente: sale de sumar las
+respuestas del cuestionario PCIAT, y sus niveles son rangos exactos de
+ese puntaje total (0 a 30 es ninguno, 31 a 49 leve, 50 a 79 moderado y
+80 o más severo). Por eso las 22 columnas del PCIAT no pueden usarse
+como variables predictoras, ya que no son datos conocidos a priori para
+generar una clasificación, en otras palabras, son variables que
+generarían ``data leakage''. A modo de confirmación, el archivo de
+prueba de Kaggle no incluye tampoco estas columnas, lo cual confirma que
+no tendría sentido utilizarla como variable predictora.
+
+\subsection{3.3 La edad confunde buena parte de las demás
+variables}\label{la-edad-confunde-buena-parte-de-las-demuxe1s-variables}
+
+La edad es una variable conocida que tiene una asociación con el
+``sii'', al observar grupos de edad y observar el índice de severidad.
+Se puede evidenciar que las clases de mayor severidad, o bien aparecen o
+se incrementan en la proporción de los grupos de edades superiores. Un
+ejemplo es la comparación del grupo de edad entre los ``5-7 años'' con
+el grupo mayor entre ``17-22 años''. En el primer grupo la clase
+dominantes es la clase 0 o más sana, sin embargo, en el grupo de mayor
+edad, la proporción de la clase 0 disminuye y aumentan las clases de
+mayor severidad. De esta observación se puede inferir que el análisis
+por grupos de edad ofrece información para la correcta clasificación de
+las clases de severidad.
+
+\includegraphics[width=4.9in,height=2.695in]{./media/image2.png}
+
+Figura 2. Composición del sii por grupo de edad.
+
+Así mismo, al contrastar las variables de aptitud física (altura, peso,
+resistencia física, índice de masa corporal y contenido mineral óseo),
+se observa que, de forma aislada, parecen influir en la clasificación de
+las clases ``sii''. Sin embargo, al considerar los grupos de edad, la
+capacidad de clasificación de cada una de estas variables disminuye, lo
+que sugiere que es la edad, en realidad, la que aporta el criterio de
+clasificación.
+
+Es necesario resaltar que la comparación que se muestra en la figura 3
+utiliza como criterio de comparación la correlación de Spearman que, si
+bien puede capturar relaciones no lineales, asume monotonía. Por lo
+tanto, si bien se puede inferir que la edad agrupa las variables
+físicas, en la modelación pueden encontrarse relaciones no monótonas con
+las variables descartadas que aporten criterio de clasificación
+
+\includegraphics[width=6.49886in,height=4.67105in]{./media/image3.png}
+
+\subsection{Figura 3. Correlación con el ``sii'' antes y después de
+controlar la edad (las 13 variables con mayor correlación parcial)3.4
+Las variables de
+sueño}\label{figura-3.-correlaciuxf3n-con-el-sii-antes-y-despuuxe9s-de-controlar-la-edad-las-13-variables-con-mayor-correlaciuxf3n-parcial3.4-las-variables-de-sueuxf1o}
+
+Como se observa de la revisión teórica, en las alteraciones severas de
+la conducta, como el uso excesivo de internet, el cambio en los patrones
+de sueño es un criterio de alta importancia. Por ello, se examinaron las
+variables de la base de datos que evalúan el sueño. Como muestra la
+figura 4, las clases de mayor severidad se concentran en los puntajes
+más altos de trastorno del sueño. Este comportamiento es esperable y
+consistente con la teoría, por lo que resulta pertinente incluir la
+variable que mide un posible trastorno del sueño en la clasificación del
+``sii''.
+
+Figura 4. Gráfico de cajas y bigotes para la medición del puntaje total
+de trastornos de sueño
+
+\subsection{3.5 Horas de uso de
+internet}\label{horas-de-uso-de-internet}
+
+Otro criterio evaluado en la revisión bibliográfica se refiere a la
+magnitud de la actividad en la que se sospecha una adicción, si bien el
+uso indebido o excesivo no equivale directamente a una posible adicción,
+si es posible utilizar algunos criterios como posibles indicadores. Dado
+que se busca clasificar un índice de severidad asociado al uso excesivo
+del internet, resulta natural observar el tiempo total de exposición.
+
+El tiempo de uso no está medido en horas exactas sino en cuatro
+categorías que reportan el menor o su familia: menos de 1 hora al día,
+cerca de 1 hora, cerca de 2 horas y más de 3 horas. Similar a como se
+observa en la edad, a mayor exposición al internet se incrementa la
+proporción de las clases de mayor severidad: el porcentaje de menores
+con nivel 2 o 3 pasa de 6,5 \% entre quienes usan menos de 1 hora a 37,8
+\% entre quienes usan más de 3 horas (Figura 5). Esto es consistente con
+la teoría y natural para tener en cuenta en la correcta clasificación.
+
+\includegraphics[width=6.5in,height=3.575in]{./media/image4.jpeg}
+
+Figura 5. Porcentaje de menores con sii en nivel 2 o 3, según el tiempo
+diario frente a una pantalla (categoría reportada).
+
+\subsection{}\label{section}
+
+\subsection{3.6 Los datos faltantes no son
+aleatorios}\label{los-datos-faltantes-no-son-aleatorios}
+
+De las 65 variables que podrían servir como predictoras, 20 tienen más
+de la mitad de los datos vacíos y 10 más del 75 \%. Buena parte de esos
+vacíos tiene explicación: el cuestionario de actividad para niños
+(PAQ\_C) solo se aplicó entre los 8 y 13 años y el de adolescentes
+(PAQ\_A) casi solo desde los 14, y la prueba de resistencia en cinta
+solo se hizo a menores de 14 años. Es decir que son vacíos que dependen
+de la edad y del instrumento, no descuidos al azar. Así mismo, el
+acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el nivel 3
+tiene 10 casos.
+
+\includegraphics[width=5in,height=3.06452in]{./media/image5.png}
+
+Figura 6. Porcentaje de menores con dato en cada bloque de variables,
+por grupo de edad.
+
+El acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el
+nivel 3 tiene 10 casos.
+
+\subsection{3.7 Calidad de los datos}\label{calidad-de-los-datos}
+
+Se encontraron valores que en realidad son datos errados: un puntaje
+CGAS de 999 y ceros en el IMC (7 casos), en el peso (61) y en la presión
+arterial (1 caso). Estos datos es necesario tratarlos como datos
+faltantes para una futura modelación. También hay 190 filas casi vacías
+(con 3 columnas llenas) que no tienen ``sii'', y 300 menores con
+etiqueta que tienen más del 70 \% de las variables vacías. La estatura y
+el peso están en medición imperial (el IMC reportado coincide con la
+fórmula en esas unidades). Por último, las variables de bioimpedancia
+son muy redundantes entre sí: 14 de sus 91 pares tienen una correlación
+mayor a 0,95. Esto sugiere que, en caso de incluirlas, debe elegirse
+cuál de ellas genera una mejor clasificación.
+
+\includegraphics[width=6.5in,height=5.125in]{./media/image6.png}
+
+Figura 7. Correlación entre las variables de bioimpedancia (BIA).
+
+\subsection{3.8 Sexo}\label{sexo}
+
+El sexo (codificado 0 y 1) se relaciona con el ``sii'' de forma
+estadísticamente significativa (chi-cuadrado de 27,6, p menor a 0,001).
+En el sexo con código 0, el 17,4 \% de los menores está en el nivel 2 o
+3, frente al 11,0 \% en el código 1. Hay que tener en cuenta que el
+grupo con código 0 es más numeroso (1.739 frente a 997).
+
+\includegraphics[width=4.7in,height=2.66333in]{./media/image7.png}
+
+Figura 8. Porcentaje de menores en cada nivel de sii, según el sexo.
+
+\subsection{3.9 Datos acelerómetro}\label{datos-aceleruxf3metro}
+
+Para 996 participantes adicionalmente se cuenta con un registro de un
+acelerómetro que portaron en su muñeca por un tiempo determinado.
+
+Inicialmente solo se obtienen los datos tabulares de cuestionarios, sin
+embargo, es importante integrar la información del acelerómetro de
+muñeca, para ello se crearon nuevas columnas con los siguientes
+criterios a partir de las variables:
+
+\begin{itemize}
+\item
+  enmo: representa movimiento total (en los ejes X,Y,Z).
+\item
+  time\_of\_day: el registro del momento del día de la información, es
+  importante para separar actividades diurnas de trasnocho.
+\item
+  anglez: el ángulo en que se encuentra el dispositivo de la muñeca,
+  sirve para detectar sueño vs actividad con celular en las noches.
+\item
+  light: detecta luz, en el día queremos actividad, en la noche nos
+  sirve para detectar luz de pantallas.
+\item
+  weekday: el día se la semana de la medición, puede ser de importancia
+  discriminar días escolares de fines de semana.
+\item
+  quarter: corresponde al trimestre de las mediciones.
+\end{itemize}
+
+Usando estos datos se generan las siguientes columnas:
+
+\begin{itemize}
+\item
+  enmo\_general\_semana: promedio de movimiento general todo el día
+  entre semana.
+\item
+  enmo\_general\_fin\_de\_semana: promedio de movimiento general todo el
+  día en sábado y domingo.
+\item
+  enmo\_madrugada: promedio de movimiento en horas de la noche (12am a
+  5am), nuestro objetivo es detectar trasnocho.
+\item
+  enmo\_libre: promedio de actividad en horas libres (3pm que finaliza
+  el horario escolar a 10pm)
+\item
+  anglez\_madrugada: cambios de la medición en las horas que se esperan
+  de sueño (esperamos poca actividad, muchos cambios de ángulo sugieren
+  uso de celular)
+\item
+  light\_dia: promedio de luz recibido en horas del día (7am a 6pm)
+\item
+  light\_madrugada: promedio de luz entre 12am y 5am, sugiere exposición
+  a luz de pantalla en la madrugada.
+\end{itemize}
+
+Consideración de estaciones: debido a que es poco probable que un
+participante use el dispositivo un año completo, no se consideran
+inicialmente las estaciones. En caso que el análisis lo requiera más
+adelante es posible tener en cuenta este criterio.
+
+Finalmente, al verificar la alta cantidad de datos faltantes en la
+madrugada se puede tabular la siguiente gráfica
+
+\includegraphics[width=6.5in,height=3.125in]{./media/image8.png}
+
+Figura 9. Correlación parcial con el sii de las variables del
+acelerómetro, controlando la edad (madrugada en naranja y día en azul).
+
+Es importante resaltar que existen menos registros en la madrugada que
+pueden ser explicados mediante la posibilidad que el menor no use el
+dispositivo en la noche. Sin embargo, la medición de actividad ``enmo''
+parece ser de importancia, si bien se observa un índice bastante débil
+es necesario tener en cuenta que tan solo son 996 participantes los que
+tienen este tipo de registros, así mismo, se espera una relación entre
+la actividad y el uso indebido del internet, especialmente en caso de
+sedentarismo.
+
+\section{4. Conclusiones preliminares}\label{conclusiones-preliminares}
+
+\subsection{4.1 Decisiones de
+preparación}\label{decisiones-de-preparaciuxf3n}
+
+Se utilizará de forma preliminar solo los 2.736 menores con etiqueta
+``sii'', dejando como una posibilidad de estudio la asignación de
+etiquetas por medio de algoritmos de aprendizaje no supervisado para los
+datos restantes; se excluyen las 22 columnas del PCIAT, las columnas de
+temporada del año y las del CGAS (que es una valoración que hace un
+clínico y no es de fácil medición); así mismo se toman como vacío los
+valores imposibles; finalmente para una futura modelación posterior, los
+valores faltantes se imputan con la media, la mediana o la moda según lo
+correspondiente n cada caso. Todo el preprocesamiento debe realizarse
+mediante un pipeline para reducir errores y posible data leakage.
+
+Para resumir el tipo de información de cada variable, se puede observar
+la siguiente tabla.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1385}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.7231}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1385}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Conjunto}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variables}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Número}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & Edad y sexo & 2 \\
+B & A más medidas físicas, aptitud, bioimpedancia, cuestionarios de
+actividad y sueño (SDS) & 46 \\
+C & B más horas de internet & 47 \\
+D & C más las 7 variables del acelerómetro & 54 \\
+\end{longtable}
+}
+
+Tabla 1. Conjuntos de variables comparados.
+
+\subsection{4.2 Modelos}\label{modelos}
+
+Se realizaron pruebas preliminares con algunos modelos sencillos. Como
+referencia se utilizó un modelo baseline que siempre clasifica en la
+clase 0. Se utilizó una regresión logística regularizada porque es fácil
+de interpretar y de comparar con la literatura (el estudio de Yu et al.
+usó una regresión logística para predecir el riesgo de adicción), un
+gradient boosting con histogramas porque maneja los vacíos sin imputar y
+captura relaciones que no son lineales, y un bosque aleatorio como punto
+intermedio. En los tres se utilizaron pesos de clase balanceados para
+que no ignoren los niveles pequeños.
+
+No se ha realizado un apropiado ajuste de hiperparámetros, por lo cual
+los modelos aún no son definitivos
+
+\subsection{4.3 Evaluación}\label{evaluaciuxf3n}
+
+Se utilizó una validación cruzada estratificada de 5 particiones
+repetida 3 veces (15 evaluaciones por modelo) y reportamos el promedio y
+la desviación entre particiones. La métrica principal es el kappa
+cuadrática ponderado (QWK), que es la métrica de la competencia y tiene
+en cuenta que los niveles están ordenados (equivocarse por dos niveles
+pesa más que por uno). El QWK de un modelo que no sabe nada es 0.
+Además, reportamos F1 macro, exactitud y el recall de los niveles 2 y 3
+juntos, que es lo que más importaría en un tamizaje: no dejar pasar a
+quienes tienen un uso moderado o severo. Es importante recordar que la
+correcta clasificación de las clases de mayor severidad es de vital
+importancia.
+
+\section{5. Resultados preliminares}\label{resultados-preliminares}
+
+\subsection{5.1 Los cuatro niveles de
+severidad}\label{los-cuatro-niveles-de-severidad}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2672}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1221}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1527}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1527}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Modelo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variables}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{QWK}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{F1 macro}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exactitud}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Recall niveles 2 y 3}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mayoritaria (siempre 0) & --- & 0,000 ± 0,000 & 0,184 ± 0,000 & 0,583 ±
+0,001 & 0,000 ± 0,000 \\
+Regresión logística & A & 0,321 ± 0,032 & 0,316 ± 0,020 & 0,496 ± 0,021
+& 0,604 ± 0,060 \\
+Regresión logística & B & 0,350 ± 0,034 & 0,358 ± 0,022 & 0,503 ± 0,019
+& 0,597 ± 0,039 \\
+Regresión logística & C & 0,379 ± 0,031 & 0,373 ± 0,022 & 0,523 ± 0,016
+& 0,605 ± 0,047 \\
+Regresión logística & D & 0,372 ± 0,036 & 0,371 ± 0,025 & 0,525 ± 0,019
+& 0,590 ± 0,056 \\
+Gradient boosting & A & 0,291 ± 0,029 & 0,285 ± 0,019 & 0,449 ± 0,026 &
+0,623 ± 0,063 \\
+Gradient boosting & B & 0,358 ± 0,050 & 0,359 ± 0,036 & 0,528 ± 0,024 &
+0,436 ± 0,057 \\
+Gradient boosting & C & 0,386 ± 0,050 & 0,370 ± 0,037 & 0,542 ± 0,021 &
+0,453 ± 0,057 \\
+Gradient boosting & D & 0,381 ± 0,052 & 0,375 ± 0,038 & 0,547 ± 0,020 &
+0,446 ± 0,045 \\
+Bosque aleatorio & C & 0,402 ± 0,032 & 0,382 ± 0,033 & 0,564 ± 0,020 &
+0,387 ± 0,031 \\
+\end{longtable}
+}
+
+Tabla 2. Resultados por validación cruzada (media ± desviación entre 15
+particiones).
+
+\includegraphics[width=5.3in,height=3.21212in]{./media/image9.png}
+
+Figura 10. QWK por modelo y conjunto de variables (media y desviación
+entre particiones).
+
+El modelo que siempre predice 0 acierta el 58 \% de las veces, pero
+tiene un QWK de 0. La regresión logística ya alcanza un QWK de 0,32
+utilizando el grupo de variables A, lo cual indica que efectivamente la
+edad y el sexo contienen información de clasificación. Al agregar las
+medidas físicas y de sueño el resultado sube a 0,35 y al agregar las
+horas de internet a 0,38. Los tres modelos con el conjunto C quedan
+entre 0,38 y 0,40, y esa diferencia es menor que la variación entre
+particiones (de ±0,03 a ±0,05), por lo cual se requiere más análisis
+para determinar el modelo más apropiado.
+
+Lo que sí cambia entre modelos es el tipo de error. La regresión
+logística detecta cerca del 60 \% de los menores en nivel 2 o 3 pero
+acierta menos en general (exactitud de 0,52). El bosque aleatorio
+acierta más (0,56) pero detecta solo el 39 \% de esos casos. Cuál
+conviene depende de si se prefiere no dejar pasar casos o evitar falsas
+alarmas. Mirando solo la clase 3 (34 menores), en una repetición aparte
+de la validación con el conjunto C, la regresión logística detecta en
+promedio el 40 \% de esos casos y el bosque aleatorio apenas el 19 \%,
+por lo que la clase más severa sigue siendo la menos recuperada.
+
+\subsection{5.2 Qué aporta cada grupo de
+variables}\label{quuxe9-aporta-cada-grupo-de-variables}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2576}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2576}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2424}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2424}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Modelo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comparación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cambio medio del QWK}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Particiones con mejora}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Regresión logística & B frente a A & +0,029 & 14 de 15 \\
+Regresión logística & C frente a B & +0,029 & 13 de 15 \\
+Regresión logística & D frente a C & -0,007 & 5 de 15 \\
+Regresión logística & C frente a A & +0,058 & 15 de 15 \\
+Gradient boosting & C frente a B & +0,028 & 13 de 15 \\
+Gradient boosting & D frente a C & -0,005 & 9 de 15 \\
+Gradient boosting & C frente a A & +0,095 & 15 de 15 \\
+\end{longtable}
+}
+
+Tabla 3. Cambio del QWK al agregar variables, calculado sobre las mismas
+particiones.
+
+Pasar de edad y sexo a todas las variables con horas de internet mejora
+el QWK en 0,058 con regresión logística y en 0,095 con gradient
+boosting, y la mejora aparece en las 15 particiones. Cada paso aporta
+poco, cerca de 0,03. Agregar el acelerómetro no ayuda: el cambio es
+levemente negativo, sin embargo, no es posible determinar aún si esto
+corresponde a la baja proporción de estos datos frente al total del
+documento.
+
+\subsection{5.3 Versión binaria: ¿tiene algún nivel de
+riesgo?}\label{versiuxf3n-binaria-tiene-alguxfan-nivel-de-riesgo}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3087}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1543}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2315}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Modelo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variables}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{AUC}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exactitud balanceada}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mayoritaria & A & 0,500 ± 0,000 & 0,500 ± 0,000 \\
+Regresión logística & A & 0,717 ± 0,025 & 0,674 ± 0,020 \\
+Regresión logística & C & 0,759 ± 0,022 & 0,695 ± 0,020 \\
+Gradient boosting & C & 0,751 ± 0,023 & 0,686 ± 0,019 \\
+\end{longtable}
+}
+
+Tabla 4. Sii de 1 o más frente a 0 (media ± desviación entre 15
+particiones).
+
+Para la pregunta más simple, si el menor tiene ``sii'' de 1 o más, el
+AUC pasa de 0,72 con edad y sexo a 0,76 con todas las variables y las
+horas de internet. Es una mejora real pero modesta. El estudio de Yu et
+al. reporta un AUC de 0,72 con seis hábitos de vida, pero no es
+comparable directamente: es otra población, otro cuestionario y otra
+variable objetivo.
+
+\section{6. Qué se puede y qué no se puede
+concluir}\label{quuxe9-se-puede-y-quuxe9-no-se-puede-concluir}
+
+Actualmente es posible general una clasificación preliminar, aunque con
+un margen de mejora: se obtiene un QWK de 0,38 a 0,40 y un AUC de 0,76
+en la versión binaria. Buena parte del desempeño se explica por la edad;
+las variables que aportan una mejora adicional son el sueño y las horas
+de pantalla. Las medidas físicas aportan poco y los datos del
+acelerómetro requieren un tratamiento más cuidadoso para poder evaluar
+su aporte de forma justa con toda la base de datos. Por ahora la idea de
+detectar el riesgo solo con medidas de fácil recolección es posible,
+aunque la clasificación de la clase 3 que es la más severa es bastante
+baja.
+
+El trabajo preliminar tiene varias consideraciones: Primero, los
+resultados obedecen a una base de datos de los cuales solo 996 de los
+participantes presentan un conjunto de información adicional del
+acelerómetro. Los modelos aun no han recibido un ajuste riguroso de
+hiperparámetros para lograr su mayor rendimiento de clasificación. Sin
+embargo, la influencia de variables como tiempo en pantalla y calidad
+del sueño es consistente con lo esperado de la teoría.
+
+Teniendo en cuenta las consideraciones éticas de una posible
+clasificación, es necesario resaltar que incluso en caso de lograr una
+mejor captación de la clase 3, los resultados son solo un apoyo y no
+pueden ser utilizados para determinar una posible adicción ni de ninguna
+manera sustituir la evaluación de un profesional apropiado.
+
+\section{7. Próximos pasos}\label{pruxf3ximos-pasos}
+
+Establecemos como objetivos de alta prioridad los siguientes puntos
+inmediatos:
+
+\begin{itemize}
+\item
+  Decidir entre un modelo de 4 clases o un modelo binario, con el
+  objetivo de reducir el desbalance entre clases.
+\item
+  Ajustar apropiadamente los hiperparámetros de los modelos e incorporar
+  modelos más complejos como XgBoost.
+\item
+  Probar otras formas de incorporar la información del acelerómetro.
+\item
+  Evaluar con cautela si se pueden aprovechar los 1.224 registros sin
+  etiqueta, considerando que cualquier etiqueta asignada sería una
+  estimación y no un real ``sii''. Para ello se propone implementar un
+  modelo de aprendizaje no supervisado para asignar las etiquetas y
+  validar con la información conocida, que tan adecuada es la
+  clasificación resultante.
+\end{itemize}
+
+\section{Anexo. Archivos del
+repositorio}\label{anexo.-archivos-del-repositorio}
+
+Todos los resultados de este reporte pueden reproducirse con los
+cuadernos de la carpeta \emph{Entrega 2}:
+
+\begin{itemize}
+\item
+  \emph{generador bd.ipynb}: construye la base de datos incorporando el
+  acelerómetro.
+\item
+  \emph{EDA.ipynb}: contiene el análisis exploratorio.
+\item
+  \emph{modelos\_preliminares.ipynb}: contiene los experimentos de la
+  sección 5.
+\end{itemize}
+
+\end{document}
