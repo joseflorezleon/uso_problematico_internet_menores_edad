@@ -1,0 +1,9 @@
+- Ajuste de hiperparametros para XGBOOST, recomendación OPTUNA.
+- Realizar pruebas pareadas en los mismos k-fold analizados, prueba sugerida prueba de McNemar
+- No se como demostrar que la imputación ocurre dentre del pipeline
+- Entrenar un modelo usando SOLO los datos con acelerómetro (996 registros) para comparar resultados y evaluar si vale la pena.
+
+
+Correcciones hechas
+- Formulación de hipótesis
+- Justificación rango de edad
