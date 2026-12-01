@@ -636,7 +636,9 @@ En esta estrategia se agrupan los niveles 1, 2 y 3 en una sola clase dejando la 
 \includegraphics[width=\textwidth]{figuras/latex/F2_tabla_resultados.png}
 \end{table}
 
-En este caso los modelos un AUC favorable,  por lo cual el enfoque se da sobre el Recall de la clase 1, ya que el objetivo es determinar un indicador para identificar que menores requieren seguimiento. De esta manera se observa que los modelos sin ajuste ofrecen en general una mejor métrica, siendo el ganador la regresión logística, sin embargo, el deterioro de las métricas al optimizar los hiperparámetros sugiere una dependencia fuerte a las condiciones iniciales. Por lo cual se sugiere utilizar de esta familia de modelos el \textbf{random forest} que ofrece un comportamiento más estable con respecto al modelo ajustado y sin ajustar y ofrece un Recall de la clase 3 no muy inferior al de la regresión logística base. 
+En este caso los modelos un AUC favorable,  por lo cual el enfoque se da sobre el Recall de la clase 1, ya que el objetivo es determinar un indicador para identificar que menores requieren seguimiento. De esta manera se observa que los modelos sin ajuste ofrecen en general una mejor métrica, siendo el ganador la regresión logística, sin embargo, el deterioro de las métricas al optimizar los hiperparámetros sugiere una dependencia fuerte a las condiciones iniciales. Por lo cual se encuentra que el modelo con mayor independencia de las condiciones iniciales es random forest. 
+
+De esta manera, se sugiere utilizar el modelo de \textbf{regresión logística} con la precaución de su dependencia a las condiciones iniciales, en caso de requerir un modelo con menos sensibilidad en este caso, el modelo de random forest ofrece resultados apenas ligeramente inferiores de forma más robusta.
 
 
 \subsection{Modelación multiclase con solo los datos con registro acelerómetro}\label{sec:f3}
@@ -648,7 +650,7 @@ La exploración de estos modelos multiclase buscan evaluar el poder de clasifica
 \item \textbf{Solo reloj:} edad, sexo y las 7 variables del acelerómetro, para saber si el reloj por sí solo, sin cuestionarios ni pruebas físicas, sirve para clasificar.
 \end{itemize}
 
-En este grupo el nivel 3 tiene solo 10 menores (unos 2 por partición de prueba), así que su recall no se puede interpretar por sí solo. La Tabla~\ref{tab:f3} muestra los resultados y la Figura~\ref{fig:f3_reloj} compara los tres conjuntos.
+
 
 \begin{table}[H]
 \centering
@@ -667,8 +669,7 @@ En este grupo el nivel 3 tiene solo 10 menores (unos 2 por partición de prueba)
 Como era de esperarse, dado que tan tolo hay 10 datos que pertenecen a la clase 3, el recall para esta clase que es de vital importancia no es aceptable, es alrededor $0.1$ en cada caso. Por tanto para este subconjunto de datos no se recomienda realizar la clasificación multiclase.
 
 \subsection{Modelación binaria con solo los datos con registro acelerómetro}\label{sec:f4}
-La última estrategia repite la comparación anterior con la variable objetivo binaria. En los 996 menores con reloj, la clase con algún nivel de riesgo es el 41,5~\%, prácticamente la misma proporción que en los 2.736. La Tabla~\ref{tab:f4} y la Figura~\ref{fig:f4_reloj} muestran los resultados.
-
+Finalmente se desea evaluar el modelo binario para los 996 datos con información del acelerómetro, se toma como referencia la misma metodologia utilizada en los modelos multiclase para acelerómetro pero utilizando las clases binarias descritas.
 \begin{table}[H]
 \centering
 \caption{Estrategia 4: binaria con los 996 menores con acelerómetro, sin reloj, con reloj y solo reloj. Media $\pm$ desviación en 10 particiones.}
@@ -676,84 +677,50 @@ La última estrategia repite la comparación anterior con la variable objetivo b
 \includegraphics[width=0.92\textwidth]{figuras/latex/F4_tabla_resultados.png}
 \end{table}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.7\textwidth]{figuras/F4_efecto_reloj.png}
-\caption{AUC de los modelos ajustados en la estrategia 4 según el conjunto de variables, sobre los mismos 996 menores.}
-\label{fig:f4_reloj}
-\end{figure}
+%\begin{figure}[H]
+%\centering
+%\includegraphics[width=0.7\textwidth]{figuras/F4_efecto_reloj.png}
+%\caption{AUC de los modelos ajustados en la estrategia 4 según el conjunto de variables, sobre los mismos 996 menores.}
+%\label{fig:f4_reloj}
+%\end{figure}
 
-\textbf{Agregar el reloj no cambia nada.} Entre ``sin reloj'' y ``con reloj'' el AUC cambia entre $-$0,004 y $+$0,003; ninguna diferencia es significativa (Wilcoxon p entre 0,28 y 1,00) y McNemar tampoco encuentra diferencias en ninguna repetición (p $\geq$ 0,08). Es el resultado más claro de todo el análisis del acelerómetro.
+Dado que el resultado de las métricas AUC es muy similar en todos los modelos, es importante enfocarse en el recall de la clase 1 que indica un nivel de alerta. Siguiente este criterio se observa que el mejor resultado se obtiene en la regresión logística base con reloj, igualmente al observar el resultado equivalente sin reloj se observa una diferencia entre $0.692$ en el primer caso y $0.684$ en el segundo caso de $0.008$ aproximadamente. Así mismo en ambos casos se observa que el resultdo es obtenido por el modelo base y existe una diferencia como se describio en el caso de los modelos binarios con la muestra total. 
 
-\textbf{El reloj solo es peor, y de forma muy consistente.} El AUC baja entre 0,04 y 0,07 frente a ``sin reloj'' y la caída ocurre en 9 o 10 de las 10 particiones para los cuatro algoritmos (Wilcoxon p $\leq$ 0,004 en todos). El AUC del reloj solo (0,70 a 0,71) es prácticamente el que se obtiene solo con la edad y el sexo (0,72 en la entrega anterior).
+\subsubsection {Conclusiones uso acelerómetro}
+En ninguna de las dos aproximaciones trabajadas se observó una mejoría significativa al incluir los datos del acelerómetro en los modelos, de acuerdo al análisis de datos realizados es posible que la calidad de los datos usando el dispositivo sea insuficiente ya que se observa a nivel general que el dispositivo no es usado en la totalidad del tiempo, dejando los registros sobre todo en las noches vacíos. Dado que desde el punto de vista teórico uno de los criterios riesgo se refiere a la calidad del sueño \citep {lifestyle_changes} y este criterio esta siendo muy poco medido por el acelerómetro dado a su bajo uso en las noches, es posible que esta sea una de las razones que contribuyen a la falta de aporte real a la clasificación. 
 
-La versión binaria resiste bien la reducción de la muestra: con 996 menores, la regresión logística llega a un AUC de 0,764 sin reloj y 0,765 con reloj, lo mismo que en la estrategia 2 con 2.736 menores (0,762). El multiclase, en cambio, sí perdía al pasar a 996. El ajuste mejoró el AUC de forma consistente en los cuatro algoritmos sin reloj (8 a 10 de 10 particiones, Wilcoxon p $\leq$ 0,02), pero de nuevo en poco: entre 0,008 y 0,018. Con la regresión logística ajustada con reloj y el umbral de 0,5, de los 413 menores con riesgo se detectan 263 (64~\%) y de los 583 sin riesgo se marcan por error 146 (25~\%).
+Igualmente, dadas las consideraciones actuales, el uso del acelerómetro no está aportando una información suficientemente diferenciadora como para justificar su uso, por lo cual dada la metodología y los criterios de evaluación del estudio actual no se justifica la inclusión de los datos actuales del acelerómetro.
+
+Se sugiere revisar la posibilidad de fomentar el uso de este dispositivo lo más cercano posible a las 24 horas del día para obtener una medición más continua para replantear su uso en el futuro.
+
+\subsection{Consideración final de modelos}
+Considerando los resultados del modelo multiclase frente al modelo binario con la totalidad de datos, se selecciona el modelo de \textbf{regresión logística} que ofrece métricas generales similares a modelos más robustos, pero con el mejor recall para la clase 3 y clase 1 respectivamente. Se puede observar que efectivamente que replantear el modelo multiclase al modelo binario mejora de forma significativa la métrica del recall deseado. Sin embargo es importante reconocer que de esta manera se pierde la distinción entre los niveles de severidad, y que es muy diferente un puntaje de PCIAT que lleva a una clasificación de riesgo 1 a uno que lleva a una clasificación de riesgo 3.
+
+Por ello se resalta que el modelo binario únicamente puede ser utilizado para determinar si existen patrones de riesgo con un recall de casi el $70\%$, reconociendo que, no habría diferenciación severidad sobre un menor clasificado en esta clase. Igualmente no se recomienda el uso del modelo multiclase para la clasificación inicial ya que con su bajo recall para la clase de mayor severidad, casi el $60\%$ de los menores con alta severidad son clasificados mal, perdiendo de esta manera el objetivo de la modelación actual que constituye un indicador temprano de alerta que sirva para activar los canales apropiados de apoyo que requiera cada menor.
+
+Finalmente se recomienda el uso del \textbf{modelo de regresión logística binaria} con la consideración apropiada de su dependencia a las condiciones iniciales en el ajuste de hiperparámetros.
 
 \newpage
 \section{Conclusiones}\label{sec:conclusiones}
-
-\subsection{Comparación de las cuatro estrategias}
-La Tabla~\ref{tab:comparativo} resume el mejor modelo ajustado de cada estrategia y la Figura~\ref{fig:comparativo} los pone lado a lado. Las Tablas~\ref{tab:efecto_ajuste} y~\ref{tab:efecto_reloj} resumen el efecto del ajuste de hiperparámetros y del acelerómetro.
-
-\begin{table}[H]
-\centering
-\caption{Mejor modelo ajustado de cada estrategia y conjunto de variables.}
-\label{tab:comparativo}
-\includegraphics[width=\textwidth]{figuras/latex/comparativo_mejor_por_familia.png}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figuras/comparativo_4_familias.png}
-\caption{Comparación de las cuatro estrategias con los modelos ajustados: QWK en multiclase (izquierda) y AUC en binaria (derecha). La línea punteada es la referencia.}
-\label{fig:comparativo}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Cambio de la métrica principal por el ajuste de hiperparámetros (ajustado $-$ base), con el conjunto sin reloj.}
-\label{tab:efecto_ajuste}
-\includegraphics[width=0.85\textwidth]{figuras/latex/comparativo_efecto_ajuste.png}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Efecto del acelerómetro frente al conjunto sin reloj, con los modelos ajustados y los mismos 996 menores.}
-\label{tab:efecto_reloj}
-\includegraphics[width=0.9\textwidth]{figuras/latex/comparativo_efecto_reloj.png}
-\end{table}
-
-\subsection{Selección del modelo}
-El objetivo del proyecto es una herramienta de tamizaje: identificar a qué menores vale la pena remitir a una evaluación clínica usando datos fáciles de obtener. Por eso, para escoger el modelo se tuvo en cuenta, en este orden, que supere con claridad a la referencia, que no deje pasar casos con riesgo, que no sea peor que las alternativas según las pruebas pareadas y que sea fácil de explicar y de aplicar. Con esos criterios se selecciona:
-
-\begin{itemize}
-\item \textbf{La formulación binaria.} Su AUC es de 0,76 tanto con 2.736 como con 996 menores, mientras que el multiclase baja de 0,40 a 0,36 de QWK al reducir los datos y prácticamente no detecta el nivel 3. Además, la pregunta binaria (remitir o no remitir) es la que importa en un tamizaje.
-\item \textbf{La regresión logística.} Tiene el mejor AUC en las dos estrategias binarias (0,762 y 0,765), McNemar no encuentra que los modelos más complejos sean mejores, y es la más fácil de interpretar, porque cada variable tiene un coeficiente que indica si aumenta o disminuye el riesgo. En el multiclase también es la que más casos de niveles 2 y 3 detecta.
-\item \textbf{Las variables sin acelerómetro.} Con las 47 variables de edad, sexo, medidas físicas, sueño y tiempo de pantalla se obtiene lo mismo que agregando el reloj, sin necesidad de pedirle al menor que lo use durante varios días.
-\item \textbf{Un umbral pensado para el tamizaje.} Con el umbral de 0,5 el modelo detecta entre el 61 y el 66~\% de los menores con riesgo. Para un tamizaje conviene un umbral más bajo, o mantener los pesos de clase balanceados (con los que se detecta el 70~\%), aceptando más falsas alarmas. La elección final del umbral debe acordarse con quien vaya a aplicar la herramienta.
-\end{itemize}
-
-\subsection{Conclusiones generales}
 \begin{enumerate}
-\item \textbf{Respuesta a la pregunta SMART.} Sí es posible clasificar de forma preliminar si un menor está en riesgo de uso problemático de internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener, pero con un desempeño moderado: un AUC de 0,76 en la versión binaria y un QWK de 0,40 en la de cuatro niveles. Es suficiente para apoyar la decisión de a quién evaluar, no para diagnosticar.
-\item \textbf{Hipótesis.} Las alteraciones del sueño sí se relacionan con el uso problemático: su asociación con el sii se mantiene al controlar la edad (correlación parcial de 0,24) y, en la importancia por permutación de la entrega anterior, fue una de las tres variables que más usó el modelo, junto con la edad y el tiempo de pantalla. La relación con los indicadores físicos es más débil de lo esperado: la mayor parte de su asociación con el sii se explica por la edad, y el acelerómetro no agregó información.
-\item \textbf{El modelo simple es tan bueno como los complejos.} En las cuatro estrategias los algoritmos quedan empatados dentro de la variación entre particiones, y McNemar no encuentra diferencias entre el mejor y los demás.
-\item \textbf{El ajuste de hiperparámetros aporta poco.} En multiclase no cambia el QWK y en binaria mejora el AUC en menos de 0,02. Lo que más cambia con el ajuste es el tipo de error (más recall a cambio de menos exactitud), no el desempeño global.
-\item \textbf{El acelerómetro, resumido por promedios, no vale la pena.} No mejora a los modelos que ya tienen las demás variables y, por sí solo, rinde menos y aporta poco más que la edad.
-\item \textbf{El nivel más severo es el más difícil.} Con 34 casos, el nivel 3 se confunde casi siempre con el nivel 2: los modelos lo ubican en la parte alta, pero no lo distinguen.
+\item \textbf{Respuesta a la pregunta SMART.} Sí es posible clasificar de forma preliminar si un menor está en riesgo de uso problemático de internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener por medio de la reclasificación a un modelo de regresión logística binario que únicamente identifica si existe o no un grado de severidad.
+\item La selección de variables encontradas matemáticamente es consistente con lo esperado de la literatura revisada de adicciones, y se puede evidenciar que efectivamente las alteraciones en los patrones de sueño son un indicador de riesgo para el caso de uso inapropiado del internete en menores.
+\item El modelo más simple es el que ofrece las mejores métricas con los datos estudiados.
+\item Existe una dependencia a las condiciones iniciales en el ajuste de los hiperparámetros para los modelos estudiados en la base de datos actual, este fenomeno debe ser tenido en cuenta en futuros análisis.
+\item Bajo las condiciones de uso actuales, el uso del acelerómetro no aporta distinción en la clasificación.
+
 \end{enumerate}
 
 \subsection{Limitaciones y trabajo futuro}
 \begin{itemize}
-\item Todos los resultados salen de validación cruzada sobre una sola base (Healthy Brain Network); no se contó con un conjunto de prueba externo con etiquetas.
+\item Dado a que el modelo binario de regresión logística no ofrece información sobre el grado de severidad, se recomienda para trabajos futuros la incorporación de ensambles de modelos que tomen la separación binaria estudiada y prosigan con otros modelos para recuperar información de severidad entre las clases.
 \item El sueño y el tiempo de pantalla son reportes del menor o de su familia, y el tiempo de pantalla está muy cerca de lo que se quiere predecir.
 \item El acelerómetro se resumió con promedios por franja horaria. Otras formas de resumirlo (variabilidad del movimiento, regularidad del sueño, patrones por hora) podrían tener información que aquí no se captó.
-\item Los 1.224 menores sin sii no se usaron. Asignarles una etiqueta con aprendizaje no supervisado sería una estimación y no un sii real, por lo que se deja como trabajo futuro con la debida validación.
-\item La elección del umbral de decisión se dejó planteada; definirla requiere conocer el contexto en que se aplicaría el tamizaje.
+
 \end{itemize}
 
 \subsection{Consideraciones éticas}
-Los modelos trabajan con datos de menores de edad y su resultado es una estimación de riesgo, no un diagnóstico. Una clasificación de ``riesgo'' no debe usarse para etiquetar a un menor ni para tomar decisiones sobre él sin la evaluación de un profesional. Con un recall cercano al 65~\% y una precisión cercana al 65~\%, uno de cada tres menores con riesgo no sería detectado y cerca de una de cada tres alertas sería una falsa alarma; por eso la herramienta solo tiene sentido como apoyo para priorizar evaluaciones, nunca como sustituto de ellas.
+Los modelos trabajan con datos de menores de edad y su resultado es una estimación de riesgo, no un diagnóstico. Una clasificación de ``riesgo'' no debe usarse para etiquetar a un menor ni para tomar decisiones sobre él sin la evaluación de un profesional. Con un recall cercano al $70\%$ existe una cantidad significativa de menores que el modelo indica que presentan riesgo pero en realidad no lo tienen. Por ello como se mencionó inicialmente, el estudio actual tiene como único objetivo asistir a la identificación temprana de menores en riesgo, no sustituye una evaluación clínica ni el acompañamiento pertinente de los canales apropiados de ayuda.
 
 
 \newpage
