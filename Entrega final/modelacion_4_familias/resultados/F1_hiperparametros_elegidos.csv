@@ -1,0 +1,5 @@
+Familia,Conjunto,Modelo,C,class_weight,l2_regularization,learning_rate,max_depth,max_iter,min_samples_leaf,n_estimators,max_features,subsample,colsample_bytree,min_child_weight,reg_lambda,reg_alpha,gamma,pesos_balanceados
+F1,Sin reloj,Regresión logística,0.297 (mediana),balanced (10 de 10),—,—,—,—,—,—,—,—,—,—,—,—,—,—
+F1,Sin reloj,Gradient boosting,—,balanced (10 de 10),1.67 (mediana),0.0179 (mediana),6.0 (4 de 10),200.0 (4 de 10),80.0 (5 de 10),—,—,—,—,—,—,—,—,—
+F1,Sin reloj,Bosque aleatorio,—,balanced_subsample (9 de 10),—,—,6.0 (5 de 10),—,10.0 (4 de 10),200.0 (6 de 10),0.5 (6 de 10),—,—,—,—,—,—,—
+F1,Sin reloj,XGBoost,—,—,—,0.0699 (mediana),8.0 (5 de 10),—,—,350 (mediana),—,0.779 (mediana),0.793 (mediana),5.78 (mediana),0.023 (mediana),0.282 (mediana),1.81 (mediana),True (10 de 10)

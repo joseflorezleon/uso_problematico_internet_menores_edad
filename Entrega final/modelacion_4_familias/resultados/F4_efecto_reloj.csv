@@ -1,0 +1,17 @@
+Comparación,Familia,Modelo,Versión,Cambio medio,Desv.,Particiones con mejora,p (Wilcoxon)
+Con reloj − Sin reloj,F4,Bosque aleatorio,ajustado,-0.004,0.015,5 de 10,0.5566
+Con reloj − Sin reloj,F4,Bosque aleatorio,base,0.003,0.015,4 de 10,0.8457
+Con reloj − Sin reloj,F4,Gradient boosting,ajustado,0.002,0.017,4 de 10,1.0
+Con reloj − Sin reloj,F4,Gradient boosting,base,0.003,0.01,5 de 10,0.5566
+Con reloj − Sin reloj,F4,Regresión logística,ajustado,0.001,0.012,5 de 10,0.8457
+Con reloj − Sin reloj,F4,Regresión logística,base,0.003,0.012,6 de 10,0.5566
+Con reloj − Sin reloj,F4,XGBoost,ajustado,-0.003,0.009,3 de 10,0.2754
+Con reloj − Sin reloj,F4,XGBoost,base,-0.003,0.016,5 de 10,0.6953
+Solo reloj − Sin reloj,F4,Bosque aleatorio,ajustado,-0.054,0.036,1 de 10,0.0039
+Solo reloj − Sin reloj,F4,Bosque aleatorio,base,-0.048,0.034,0 de 10,0.002
+Solo reloj − Sin reloj,F4,Gradient boosting,ajustado,-0.043,0.023,0 de 10,0.002
+Solo reloj − Sin reloj,F4,Gradient boosting,base,-0.057,0.038,0 de 10,0.002
+Solo reloj − Sin reloj,F4,Regresión logística,ajustado,-0.052,0.032,0 de 10,0.002
+Solo reloj − Sin reloj,F4,Regresión logística,base,-0.045,0.034,1 de 10,0.0039
+Solo reloj − Sin reloj,F4,XGBoost,ajustado,-0.054,0.026,0 de 10,0.002
+Solo reloj − Sin reloj,F4,XGBoost,base,-0.07,0.041,1 de 10,0.0039

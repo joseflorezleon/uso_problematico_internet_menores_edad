@@ -1,0 +1,25 @@
+A,B,Repetición,Menores,Aciertos A,Aciertos B,Solo A acierta,Solo B acierta,p (McNemar)
+Sin reloj · Regresión logística · ajustado,Con reloj · Regresión logística · ajustado,1,996,543,561,60,78,0.1479
+Sin reloj · Regresión logística · ajustado,Con reloj · Regresión logística · ajustado,2,996,559,516,88,45,0.0003
+Sin reloj · Regresión logística · ajustado,Solo reloj · Regresión logística · ajustado,1,996,543,450,189,96,0.0
+Sin reloj · Regresión logística · ajustado,Solo reloj · Regresión logística · ajustado,2,996,559,462,190,93,0.0
+Sin reloj · Gradient boosting · ajustado,Con reloj · Gradient boosting · ajustado,1,996,554,540,93,79,0.3216
+Sin reloj · Gradient boosting · ajustado,Con reloj · Gradient boosting · ajustado,2,996,530,521,81,72,0.5178
+Sin reloj · Gradient boosting · ajustado,Solo reloj · Gradient boosting · ajustado,1,996,554,474,198,118,0.0
+Sin reloj · Gradient boosting · ajustado,Solo reloj · Gradient boosting · ajustado,2,996,530,485,177,132,0.0123
+Sin reloj · Bosque aleatorio · ajustado,Con reloj · Bosque aleatorio · ajustado,1,996,534,544,59,69,0.4263
+Sin reloj · Bosque aleatorio · ajustado,Con reloj · Bosque aleatorio · ajustado,2,996,515,533,43,61,0.0955
+Sin reloj · Bosque aleatorio · ajustado,Solo reloj · Bosque aleatorio · ajustado,1,996,534,509,140,115,0.1329
+Sin reloj · Bosque aleatorio · ajustado,Solo reloj · Bosque aleatorio · ajustado,2,996,515,517,124,126,0.9496
+Sin reloj · XGBoost · ajustado,Con reloj · XGBoost · ajustado,1,996,534,533,70,69,1.0
+Sin reloj · XGBoost · ajustado,Con reloj · XGBoost · ajustado,2,996,535,527,67,59,0.5329
+Sin reloj · XGBoost · ajustado,Solo reloj · XGBoost · ajustado,1,996,534,504,152,122,0.0798
+Sin reloj · XGBoost · ajustado,Solo reloj · XGBoost · ajustado,2,996,535,490,156,111,0.0071
+Con reloj · Regresión logística · base,Con reloj · Regresión logística · ajustado,1,996,510,561,57,108,0.0001
+Con reloj · Regresión logística · base,Con reloj · Regresión logística · ajustado,2,996,498,516,54,72,0.1299
+Con reloj · Gradient boosting · base,Con reloj · Gradient boosting · ajustado,1,996,550,540,93,83,0.4975
+Con reloj · Gradient boosting · base,Con reloj · Gradient boosting · ajustado,2,996,557,521,110,74,0.0099
+Con reloj · Bosque aleatorio · base,Con reloj · Bosque aleatorio · ajustado,1,996,573,544,76,47,0.0116
+Con reloj · Bosque aleatorio · base,Con reloj · Bosque aleatorio · ajustado,2,996,579,533,90,44,0.0001
+Con reloj · XGBoost · base,Con reloj · XGBoost · ajustado,1,996,543,533,74,64,0.4436
+Con reloj · XGBoost · base,Con reloj · XGBoost · ajustado,2,996,561,527,94,60,0.0078

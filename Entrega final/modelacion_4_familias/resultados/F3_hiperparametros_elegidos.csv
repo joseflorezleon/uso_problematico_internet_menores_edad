@@ -1,0 +1,13 @@
+Familia,Conjunto,Modelo,C,class_weight,l2_regularization,learning_rate,max_depth,max_iter,min_samples_leaf,n_estimators,max_features,subsample,colsample_bytree,min_child_weight,reg_lambda,reg_alpha,gamma,pesos_balanceados
+F3,Sin reloj,Regresión logística,0.0994 (mediana),balanced (5 de 10),—,—,—,—,—,—,—,—,—,—,—,—,—,—
+F3,Sin reloj,Gradient boosting,—,balanced (9 de 10),0.75 (mediana),0.0304 (mediana),6.0 (3 de 10),200.0 (6 de 10),80.0 (4 de 10),—,—,—,—,—,—,—,—,—
+F3,Sin reloj,Bosque aleatorio,—,balanced_subsample (8 de 10),—,—,6.0 (4 de 10),—,5.0 (4 de 10),200.0 (5 de 10),0.5 (7 de 10),—,—,—,—,—,—,—
+F3,Sin reloj,XGBoost,—,—,—,0.0408 (mediana),5 (mediana),—,—,425 (mediana),—,0.83 (mediana),0.656 (mediana),5.93 (mediana),0.0145 (mediana),0.264 (mediana),1.21 (mediana),True (10 de 10)
+F3,Con reloj,Regresión logística,0.101 (mediana),balanced (6 de 10),—,—,—,—,—,—,—,—,—,—,—,—,—,—
+F3,Con reloj,Gradient boosting,—,balanced (10 de 10),1.06 (mediana),0.0179 (mediana),2.0 (4 de 10),200.0 (5 de 10),80.0 (5 de 10),—,—,—,—,—,—,—,—,—
+F3,Con reloj,Bosque aleatorio,—,balanced_subsample (9 de 10),—,—,4.0 (3 de 10),—,2.0 (4 de 10),200.0 (7 de 10),0.5 (7 de 10),—,—,—,—,—,—,—
+F3,Con reloj,XGBoost,—,—,—,0.0327 (mediana),5 (mediana),—,—,375 (mediana),—,0.829 (mediana),0.663 (mediana),3.93 (mediana),0.0262 (mediana),0.0502 (mediana),2.15 (mediana),True (10 de 10)
+F3,Solo reloj,Regresión logística,0.477 (mediana),balanced (10 de 10),—,—,—,—,—,—,—,—,—,—,—,—,—,—
+F3,Solo reloj,Gradient boosting,—,balanced (10 de 10),0.198 (mediana),0.0229 (mediana),2.0 (5 de 10),100.0 (5 de 10),80.0 (5 de 10),—,—,—,—,—,—,—,—,—
+F3,Solo reloj,Bosque aleatorio,—,balanced_subsample (7 de 10),—,—,6.0 (4 de 10),—,10.0 (5 de 10),400.0 (6 de 10),0.5 (5 de 10),—,—,—,—,—,—,—
+F3,Solo reloj,XGBoost,—,—,—,0.0494 (mediana),5 (mediana),—,—,375 (mediana),—,0.807 (mediana),0.732 (mediana),2.86 (mediana),0.0221 (mediana),1.54 (mediana),3.19 (mediana),True (10 de 10)

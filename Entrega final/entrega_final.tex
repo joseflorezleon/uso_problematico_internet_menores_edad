@@ -53,6 +53,9 @@
 %tablas
  \usepackage{booktabs}
  \usepackage{tabularx}
+%figuras de la modelación (resultados en modelacion_4_familias/figuras)
+\usepackage{graphicx}
+\usepackage{float}
 
 % --- Datos del Documento ---
 \title{Estudio de clasificación de uso inadecuado del internet como un problema de adicción por medio de parámetros fácilmente medibles}
@@ -559,20 +562,22 @@ sedentarismo.
 
 \newpage
 \section{Metodología}
-Teniendo en cuenta la naturaleza de los datos estudiada anteriormente, que incluye un severo desbalance de clases y un subconjunto de datos que poseen una gran proporsión de datos adicionales planteados por el acelerómetro, proponemos las siguientes consideraciones:
-\begin{itemize} 
-\item Modelación con las 4 clases propuestas, utilizando una separación estratificada entre los subconjuntos de entrenamiento y prueba utilizando los 2736 registros etiquetados.
-\item Modelación binaria, donde se identifica una clase sin criterio de alarma como clase 0 y una clase 1 que agrupa todos los indices distintos de severidad. Utiliza una partición estratificada pero disminuye considerablemente el desbalance de clases. Utiliza los 2736 registros etiquedados.
-\item Modelación con las 4 clases propuestas utilizando únicamente los 996 registros con información proporsionada por el acelerómetro.
-\item Modelación binaria, donde se identifica una clase sin criterio de alarma como clase 0 y una clase 1 que agrupa todos los indices distintos de severidad. Utiliza una partición estratificada pero disminuye considerablemente el desbalance de clase. Utiliza únicamente los 996 registros con información proporsionada por el acelerómetro.
+Teniendo en cuenta la naturaleza de los datos estudiada anteriormente, que incluye un severo desbalance de clases y un subconjunto de menores que cuenta además con la información del acelerómetro, proponemos cuatro estrategias de modelación:
+\begin{itemize}
+\item \textbf{Multiclase con todos los datos etiquetados:} se predicen los 4 niveles del sii con los 2.736 menores que tienen etiqueta.
+\item \textbf{Binaria con todos los datos etiquetados:} la clase 0 reúne a los menores sin criterio de alarma (sii = 0) y la clase 1 agrupa los niveles 1, 2 y 3 (algún nivel de riesgo). Se usan los mismos 2.736 menores.
+\item \textbf{Multiclase con los datos del acelerómetro:} se predicen los 4 niveles del sii usando únicamente los 996 menores que tienen registro del acelerómetro.
+\item \textbf{Binaria con los datos del acelerómetro:} la misma agrupación de la estrategia binaria, con los 996 menores que tienen registro del acelerómetro.
 \end{itemize}
 
-Es importante resaltar que el objetivo de la reclasificación en una forma binaria es atacar el desbalance de clases encontrado en el análisis exploratorio de datos. Con esta aproximación la clase 0 incluiría el $58.3\%$ de los datos y la clase 1 el $41.7\%$, si bien las clases permanecen desbalanceadas es posible utilizando esta estrategia diferenciar con mayor exito ambas clases frente a la aproximación inicial multiclase. Igualmente, debido a que los registros que incluyen información por el acelerometro es de menos de la tercera parte de la muestra, al evaluar la totaliadad no es posible realizar ningún nivel de imputación apropiada para tal cantidad de información, por ello se considera una mejor estrategia para evaluar si efectivamente la información proporsionada por el acelerómetro incrementa la capacidad de clasificación: evaluar únicamente la muestra que posee dicha información. En caso que los resultados superen a los del modelo total sería posible resaltar la importancia del uso de este dispositivo para mejorar la calidad de los datos.
+El objetivo de la versión binaria es atacar el desbalance de clases encontrado en el análisis exploratorio. Con esta agrupación la clase 0 incluye el 58,3~\% de los datos y la clase 1 el 41,7~\%; aunque las clases siguen desbalanceadas, la diferencia es mucho menor que en la versión multiclase, donde el nivel 3 representa apenas el 1,2~\% (34 menores). Además, la pregunta binaria es la que más se acerca al uso que se le daría a la herramienta: decidir a quién vale la pena remitir a una evaluación clínica.
 
-Utilizaremos los modelos de aprendizaje supervisado: XgBoost, random forest y regresión logística en cada caso. Y evaluaremos utilizando métricas derivadas de la matriz de confusión como el F1-score y recall sobre cada clase.
+En cuanto al acelerómetro, los menores que tienen este registro son una cuarta parte de la muestra (996 de 3.960), por lo que imputar sus variables para los demás no sería apropiado. Por eso las estrategias 3 y 4 se trabajan únicamente con esos 996 menores. Para saber si el acelerómetro realmente mejora la clasificación, no se compara contra el modelo de los 2.736 (son otras personas y otro tamaño de muestra), sino que, dentro de los mismos 996 menores y las mismas particiones, se entrena el modelo sin las variables del reloj, con ellas, y solo con ellas más la edad y el sexo. Si el modelo con reloj superara al modelo sin reloj, se podría resaltar la importancia de este dispositivo para mejorar la calidad de los datos.
+
+En las cuatro estrategias se usan los mismos algoritmos de aprendizaje supervisado (regresión logística, gradient boosting, bosque aleatorio y XGBoost), el mismo procesamiento de los datos y el mismo protocolo de evaluación con validación cruzada, que se describen en las secciones~\ref{sec:pipeline} y~\ref{sec:protocolo}.
 
 
-\subsection{Procesamiento de datos a través de un pipeline}
+\subsection{Procesamiento de datos a través de un pipeline}\label{sec:pipeline}
 Para realizar el preprocesamiento de los datos, teniendo en cuenta datos faltantes y ruido identificado en el análisis exploratorio, se realizaron los siguientes pasos dentro de un pipeline:
 \begin{table}[htbp]
 \centering
@@ -594,15 +599,210 @@ Para realizar el preprocesamiento de los datos, teniendo en cuenta datos faltant
 \end{tabularx}
 \end{table} 
 
-Es necesario especificar que las transformaciones que aprenden de los datos (imputación por mediana, indicadores de dato faltante y escalado) se incluyeron dentro de un pipeline junto con el modelo. Este pipeline completo es el que recibe la validación cruzada, de modo que en cada partición la mediana, la media y la desviación se calculan únicamente con los datos de entrenamiento y luego se aplican a los de prueba. Como evidencia, la Tabla X compara la mediana usada por el imputador con la del entrenamiento, la de la prueba y la de todos los datos: coincide siempre con la del entrenamiento y cambia entre particiones, lo que muestra que los datos de prueba no intervienen en la imputación. Los modelos basados en gradient boosting y XGBoost no requieren imputación, ya que manejan los valores faltantes de forma nativa. Las reglas que no aprenden de los datos, como descartar las columnas del PCIAT o marcar como vacíos los valores imposibles, se aplicaron antes de la partición.
+Es necesario especificar que las transformaciones que aprenden de los datos (imputación por mediana, indicadores de dato faltante y escalado) se incluyeron dentro de un pipeline junto con el modelo. Este pipeline completo es el que recibe la validación cruzada, de modo que en cada partición la mediana, la media y la desviación se calculan únicamente con los datos de entrenamiento y luego se aplican a los de prueba. Como evidencia, la Tabla~\ref{tab:imputacion} compara la mediana usada por el imputador con la del entrenamiento, la de la prueba y la de todos los datos: coincide siempre con la del entrenamiento y cambia entre particiones, lo que muestra que los datos de prueba no intervienen en la imputación. Los modelos basados en gradient boosting y XGBoost no requieren imputación, ya que manejan los valores faltantes de forma nativa. Las reglas que no aprenden de los datos, como descartar las columnas del PCIAT o marcar como vacíos los valores imposibles, se aplicaron antes de la partición.
 
-\subsection{Modelación multiclase con todos los datos etiquetados}
-\subsection{Modelación binaria con todos los datos etiquetados}
-\subsection{Modelación multiclase con solo los datos con registro acelerómetro}
-\subsection{Modelación binaria con solo los datos con registro acelerómetro}
+\begin{table}[H]
+\centering
+\caption{Mediana usada por el imputador frente a las medianas del entrenamiento, la prueba y todos los datos, en dos particiones distintas de la validación cruzada (regresión logística, 2.736 menores).}
+\label{tab:imputacion}
+\small
+\begin{tabular}{@{} c l c c c c c @{}}
+\toprule
+\textbf{Partición} & \textbf{Variable} & \textbf{\% vacío} & \textbf{Imputador} & \textbf{Entrenamiento} & \textbf{Prueba} & \textbf{Todos los datos} \\
+\midrule
+1 & Actividad adolescentes (PAQ\_A) & 86,7 & \textbf{2,11} & \textbf{2,11} & 1,95 & 2,08 \\
+1 & Resistencia en cinta (segundos) & 73,4 & \textbf{29,0} & \textbf{29,0} & 25,0 & 28,0 \\
+1 & Fuerza de agarre (FGC\_GSD) & 68,2 & \textbf{20,90} & \textbf{20,90} & 20,25 & 20,80 \\
+\addlinespace
+2 & Actividad adolescentes (PAQ\_A) & 86,7 & \textbf{2,03} & \textbf{2,03} & 2,18 & 2,08 \\
+2 & Resistencia en cinta (segundos) & 73,4 & \textbf{30,0} & \textbf{30,0} & 22,0 & 28,0 \\
+2 & Fuerza de agarre (FGC\_GSD) & 68,2 & \textbf{20,90} & \textbf{20,90} & 20,40 & 20,80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Si la imputación se hubiera hecho antes de partir los datos, el imputador usaría siempre la mediana de todos los datos (por ejemplo, 2,08 en la actividad de adolescentes). En cambio, usa 2,11 en la primera partición y 2,03 en la segunda, que son exactamente las medianas de cada entrenamiento.
+
+\subsection{Protocolo de evaluación y ajuste de hiperparámetros}\label{sec:protocolo}
+El problema es de \textbf{aprendizaje supervisado de clasificación}: en dos de las estrategias se predicen los cuatro niveles del sii (clasificación multiclase con clases ordenadas) y en las otras dos se predice si el menor tiene o no algún nivel de riesgo (clasificación binaria). Las cuatro estrategias siguen exactamente el mismo protocolo, para que sus resultados se puedan comparar:
+
+\begin{itemize}
+\item \textbf{Algoritmos.} Se compararon cuatro algoritmos y una referencia. La \textit{referencia} es un modelo que siempre predice la clase más común (sin riesgo); cualquier modelo útil debe superarla con claridad. La \textit{regresión logística} regularizada es fácil de interpretar y es la que usan Yu et al. \citep{lifestyle_changes} para predecir el riesgo de adicción a internet. El \textit{gradient boosting con histogramas} maneja los vacíos sin imputar y capta relaciones no lineales. El \textit{bosque aleatorio} es robusto y necesita poco ajuste. \textit{XGBoost} es una implementación de gradient boosting con más opciones de regularización, que se ajustó con Optuna por sugerencia de la revisión anterior.
+\item \textbf{Validación cruzada anidada.} El desempeño se mide con 5 particiones estratificadas repetidas 2 veces (10 evaluaciones por modelo). Dentro de cada partición de entrenamiento se hace la búsqueda de hiperparámetros con otra validación de 3 particiones, de modo que el ajuste nunca ve los datos con los que se evalúa.
+\item \textbf{Versión base y versión ajustada.} Cada algoritmo se evalúa dos veces sobre las mismas particiones: con una configuración fija (la de la entrega anterior) y con hiperparámetros escogidos por búsqueda. Para la regresión logística, el gradient boosting y el bosque aleatorio se usó una búsqueda aleatoria de 15 combinaciones (\texttt{RandomizedSearchCV}); para XGBoost se usó \textbf{Optuna}, que en 30 intentos va aprendiendo de los anteriores para escoger el siguiente. Se ajustaron, entre otros, la regularización, la profundidad y el número de árboles, la tasa de aprendizaje y el uso de pesos de clase balanceados.
+\item \textbf{Métricas.} En multiclase la métrica principal es el \textbf{kappa cuadrático ponderado (QWK)}, que tiene en cuenta que los niveles están ordenados (equivocarse por dos niveles pesa más que por uno) y es la métrica de la competencia de Kaggle; además se reportan F1 macro, exactitud, el recall de los niveles 2 y 3 juntos y el recall del nivel 3. En binaria la métrica principal es el \textbf{AUC}, que mide qué tan bien el modelo ordena a los menores con riesgo por encima de los que no lo tienen sin depender de un umbral; además se reportan la exactitud balanceada y el recall, la precisión y el F1 de la clase con riesgo (con umbral de 0,5). Por el desbalance de clases, la exactitud sola no sirve: el modelo de referencia ya acierta el 58~\%.
+\item \textbf{Pruebas pareadas.} Como todos los modelos se evalúan sobre las mismas particiones, sus diferencias se comparan de forma pareada. La \textbf{prueba de McNemar} compara las predicciones de dos modelos sobre los mismos menores (cuántos acierta uno y falla el otro, y al revés), una vez por cada repetición de la validación. La \textbf{prueba de Wilcoxon} compara las métricas de los dos modelos partición por partición. Las dos repeticiones usan a los mismos menores, así que las 10 particiones no son del todo independientes y los valores p de Wilcoxon se deben leer como orientativos.
+\end{itemize}
+
+El código, las tablas completas y todas las figuras están en la carpeta \texttt{Entrega final/modelacion\_4\_familias} del repositorio.
+
+\subsection{Modelación multiclase con todos los datos etiquetados}\label{sec:f1}
+En esta estrategia se predicen los cuatro niveles del sii con los 2.736 menores etiquetados y las 47 variables que quedan después de la preparación (edad, sexo, medidas físicas, aptitud, bioimpedancia, cuestionarios de actividad, sueño y tiempo de pantalla). La Tabla~\ref{tab:f1} muestra los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 1: multiclase con los 2.736 menores etiquetados. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f1}
+\includegraphics[width=\textwidth]{modelacion_4_familias/figuras/latex/F1_tabla_resultados.png}
+\end{table}
+
+Todos los modelos superan con claridad a la referencia, que tiene un QWK de 0 aunque acierte el 58~\% de las veces. Sin embargo, los cuatro algoritmos quedan prácticamente empatados: con ajuste, el QWK va de 0,375 (regresión logística) a 0,399 (bosque aleatorio), una diferencia menor que la variación entre particiones ($\pm$0,03 a $\pm$0,05). La prueba de McNemar entre el mejor modelo ajustado (bosque aleatorio) y los otros tres no encuentra diferencias significativas en ninguna de las dos repeticiones (p entre 0,06 y 0,38).
+
+El ajuste de hiperparámetros no mejoró el QWK: el cambio frente a la versión base va de $-$0,007 a $+$0,005 y la prueba de Wilcoxon no encuentra diferencia en ningún algoritmo (p entre 0,63 y 0,92), incluido XGBoost con Optuna (0,390 a 0,394). Lo que sí cambió fue el tipo de error. En el bosque aleatorio, el ajuste bajó la exactitud de 0,564 a 0,534 pero subió el recall de los niveles 2 y 3 de 0,380 a 0,517, y McNemar detecta ese cambio (p $<$ 0,001), aunque el QWK quede igual. En las 10 particiones, la búsqueda escogió pesos de clase balanceados para los cuatro algoritmos, es decir, prefirió darle más peso a los niveles con menos casos.
+
+La regresión logística es la que menos casos moderados y severos deja pasar (recall de los niveles 2 y 3 de 0,61 y del nivel 3 de 0,43), a cambio de la exactitud más baja (0,52). El nivel 3 sigue siendo el más difícil: con 34 casos, unos 7 por partición, su recall cambia entre 0 y 0,86 según la partición. En la matriz de confusión del bosque aleatorio ajustado (Figura~\ref{fig:f1_cm}), el 65~\% de los menores de nivel 3 se predicen como nivel 2, es decir, el modelo los ubica en la parte alta pero no los distingue del nivel moderado; casi ninguno se confunde con el nivel 0.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{modelacion_4_familias/figuras/F1_matriz_confusion.png}
+\caption{Matriz de confusión del bosque aleatorio ajustado en la estrategia 1 (porcentaje de cada nivel real y, entre paréntesis, número de menores; primera repetición de la validación).}
+\label{fig:f1_cm}
+\end{figure}
+
+En resumen, con estas variables el modelo multiclase alcanza un acuerdo moderado con el sii real (QWK cercano a 0,40), sin diferencias entre algoritmos y sin ganancia por el ajuste. El límite parece estar en la información que traen las variables y no en la configuración de los modelos.
+
+\subsection{Modelación binaria con todos los datos etiquetados}\label{sec:f2}
+En esta estrategia se agrupan los niveles 1, 2 y 3 en una sola clase (``algún nivel de riesgo'', 1.142 menores, 41,7~\%) frente a los menores sin riesgo (1.594, 58,3~\%). La pregunta queda más cerca de lo que haría un tamizaje: decidir a quién vale la pena remitir a una evaluación clínica. La Tabla~\ref{tab:f2} muestra los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 2: binaria con los 2.736 menores etiquetados. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f2}
+\includegraphics[width=\textwidth]{modelacion_4_familias/figuras/latex/F2_tabla_resultados.png}
+\end{table}
+
+Los cuatro algoritmos vuelven a quedar empatados, con un AUC ajustado entre 0,755 (bosque aleatorio) y 0,762 (regresión logística). McNemar no encuentra diferencias entre la regresión logística ajustada y los otros tres (p entre 0,35 y 0,92), y la exactitud balanceada queda en 0,69 para todos. Un AUC de 0,76 quiere decir que, al tomar un menor con riesgo y uno sin riesgo, el modelo pone al primero por encima el 76~\% de las veces. Es algo mayor que el 0,72 reportado por Yu et al. \citep{lifestyle_changes} con seis hábitos de vida, aunque los dos resultados no son comparables directamente (otra población, otro cuestionario y otra variable objetivo).
+
+Aquí el ajuste sí mejoró el AUC de forma consistente: la regresión logística y XGBoost mejoran en 9 de 10 particiones (Wilcoxon p = 0,004) y el gradient boosting en 8 de 10 (p = 0,037). Pero la ganancia es de menos de 0,01, así que no cambia la conclusión. Hay además un efecto que hay que tener en cuenta: como el AUC no depende del umbral, la búsqueda no tenía razón para preferir pesos balanceados y los descartó en 7 de 10 particiones en la regresión logística y en XGBoost. Con el umbral de 0,5, el modelo ajustado marca menos menores como ``con riesgo'': en la regresión logística el recall bajó de 0,70 a 0,61 y la precisión subió de 0,62 a 0,65. El modelo ordena igual de bien, pero corta en otro punto. Por eso el umbral es una decisión aparte, que debe escogerse según el uso.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{modelacion_4_familias/figuras/F2_matriz_confusion.png}
+\caption{Matriz de confusión de la regresión logística ajustada en la estrategia 2 (umbral de 0,5; primera repetición de la validación).}
+\label{fig:f2_cm}
+\end{figure}
+
+Con la regresión logística ajustada y el umbral de 0,5 (Figura~\ref{fig:f2_cm}), de los 1.142 menores con riesgo se detectan 701 (61~\%) y se dejan pasar 441; de los 1.594 sin riesgo, se marcan por error 389 (24~\%). La versión base, con pesos balanceados, detecta el 70~\% a costa de algunas falsas alarmas más.
+
+\subsection{Modelación multiclase con solo los datos con registro acelerómetro}\label{sec:f3}
+Las estrategias 3 y 4 buscan responder si el acelerómetro vale la pena. Comparar un modelo entrenado con los 996 menores que tienen reloj contra el de los 2.736 no sería justo, porque son otras personas y otro tamaño de muestra. Por eso, con los mismos 996 menores y las mismas particiones, se entrenaron tres versiones que solo cambian las variables:
+
+\begin{itemize}
+\item \textbf{Sin reloj:} las mismas 47 variables de las estrategias 1 y 2.
+\item \textbf{Con reloj:} las 47 más las 7 variables del acelerómetro (54 en total), para saber si el reloj agrega algo a lo que ya se tiene.
+\item \textbf{Solo reloj:} edad, sexo y las 7 variables del acelerómetro, para saber si el reloj por sí solo, sin cuestionarios ni pruebas físicas, sirve para clasificar.
+\end{itemize}
+
+En este grupo el nivel 3 tiene solo 10 menores (unos 2 por partición de prueba), así que su recall no se puede interpretar por sí solo. La Tabla~\ref{tab:f3} muestra los resultados y la Figura~\ref{fig:f3_reloj} compara los tres conjuntos.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 3: multiclase con los 996 menores con acelerómetro, sin reloj, con reloj y solo reloj. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f3}
+\includegraphics[width=0.92\textwidth]{modelacion_4_familias/figuras/latex/F3_tabla_resultados.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{modelacion_4_familias/figuras/F3_efecto_reloj.png}
+\caption{QWK de los modelos ajustados en la estrategia 3 según el conjunto de variables, sobre los mismos 996 menores.}
+\label{fig:f3_reloj}
+\end{figure}
+
+\textbf{Agregar el reloj no mejora el modelo.} Al pasar de ``sin reloj'' a ``con reloj'', el QWK cambia entre $-$0,020 y $+$0,015 según el algoritmo, y Wilcoxon no encuentra diferencia en ninguno (p entre 0,19 y 0,85). McNemar tampoco muestra un efecto consistente: el único resultado significativo (regresión logística, segunda repetición) favorece al modelo sin reloj, y en la primera repetición la dirección es la contraria.
+
+\textbf{El reloj solo es claramente peor.} Con edad, sexo y el reloj, el QWK baja entre 0,03 y 0,09 frente a ``sin reloj''. La caída es significativa en gradient boosting (ninguna de las 10 particiones mejora, Wilcoxon p = 0,002), bosque aleatorio (p = 0,027) y XGBoost (p = 0,037), y McNemar la confirma en la regresión logística y el gradient boosting. Ese modelo sigue superando a la referencia (QWK de 0,23 a 0,30), pero buena parte de eso es la edad: en la entrega anterior, con estos mismos 996 menores, la edad y el sexo solos daban un QWK de 0,28 con regresión logística, prácticamente lo mismo que se obtiene aquí agregando el reloj (0,27 a 0,28).
+
+En este grupo todos los modelos rinden menos que en la estrategia 1 (el mejor QWK es de 0,36 frente a 0,40). Como pasa igual sin reloj, la causa no es el reloj sino que hay menos datos para entrenar y la variación entre particiones es mayor. El ajuste de hiperparámetros tampoco cambió el QWK (Wilcoxon p $\geq$ 0,08 en todos los casos), y el nivel 3 prácticamente no se detecta: en la matriz de confusión del bosque aleatorio ajustado con reloj, los 10 menores de nivel 3 se predicen como nivel 1 (6) o nivel 2 (4).
+
+\subsection{Modelación binaria con solo los datos con registro acelerómetro}\label{sec:f4}
+La última estrategia repite la comparación anterior con la variable objetivo binaria. En los 996 menores con reloj, la clase con algún nivel de riesgo es el 41,5~\%, prácticamente la misma proporción que en los 2.736. La Tabla~\ref{tab:f4} y la Figura~\ref{fig:f4_reloj} muestran los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 4: binaria con los 996 menores con acelerómetro, sin reloj, con reloj y solo reloj. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f4}
+\includegraphics[width=0.92\textwidth]{modelacion_4_familias/figuras/latex/F4_tabla_resultados.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{modelacion_4_familias/figuras/F4_efecto_reloj.png}
+\caption{AUC de los modelos ajustados en la estrategia 4 según el conjunto de variables, sobre los mismos 996 menores.}
+\label{fig:f4_reloj}
+\end{figure}
+
+\textbf{Agregar el reloj no cambia nada.} Entre ``sin reloj'' y ``con reloj'' el AUC cambia entre $-$0,004 y $+$0,003; ninguna diferencia es significativa (Wilcoxon p entre 0,28 y 1,00) y McNemar tampoco encuentra diferencias en ninguna repetición (p $\geq$ 0,08). Es el resultado más claro de todo el análisis del acelerómetro.
+
+\textbf{El reloj solo es peor, y de forma muy consistente.} El AUC baja entre 0,04 y 0,07 frente a ``sin reloj'' y la caída ocurre en 9 o 10 de las 10 particiones para los cuatro algoritmos (Wilcoxon p $\leq$ 0,004 en todos). El AUC del reloj solo (0,70 a 0,71) es prácticamente el que se obtiene solo con la edad y el sexo (0,72 en la entrega anterior).
+
+La versión binaria resiste bien la reducción de la muestra: con 996 menores, la regresión logística llega a un AUC de 0,764 sin reloj y 0,765 con reloj, lo mismo que en la estrategia 2 con 2.736 menores (0,762). El multiclase, en cambio, sí perdía al pasar a 996. El ajuste mejoró el AUC de forma consistente en los cuatro algoritmos sin reloj (8 a 10 de 10 particiones, Wilcoxon p $\leq$ 0,02), pero de nuevo en poco: entre 0,008 y 0,018. Con la regresión logística ajustada con reloj y el umbral de 0,5, de los 413 menores con riesgo se detectan 263 (64~\%) y de los 583 sin riesgo se marcan por error 146 (25~\%).
 
 \newpage
-\section{Conclusiones}
+\section{Conclusiones}\label{sec:conclusiones}
+
+\subsection{Comparación de las cuatro estrategias}
+La Tabla~\ref{tab:comparativo} resume el mejor modelo ajustado de cada estrategia y la Figura~\ref{fig:comparativo} los pone lado a lado. Las Tablas~\ref{tab:efecto_ajuste} y~\ref{tab:efecto_reloj} resumen el efecto del ajuste de hiperparámetros y del acelerómetro.
+
+\begin{table}[H]
+\centering
+\caption{Mejor modelo ajustado de cada estrategia y conjunto de variables.}
+\label{tab:comparativo}
+\includegraphics[width=\textwidth]{modelacion_4_familias/figuras/latex/comparativo_mejor_por_familia.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{modelacion_4_familias/figuras/comparativo_4_familias.png}
+\caption{Comparación de las cuatro estrategias con los modelos ajustados: QWK en multiclase (izquierda) y AUC en binaria (derecha). La línea punteada es la referencia.}
+\label{fig:comparativo}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Cambio de la métrica principal por el ajuste de hiperparámetros (ajustado $-$ base), con el conjunto sin reloj.}
+\label{tab:efecto_ajuste}
+\includegraphics[width=0.85\textwidth]{modelacion_4_familias/figuras/latex/comparativo_efecto_ajuste.png}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Efecto del acelerómetro frente al conjunto sin reloj, con los modelos ajustados y los mismos 996 menores.}
+\label{tab:efecto_reloj}
+\includegraphics[width=0.9\textwidth]{modelacion_4_familias/figuras/latex/comparativo_efecto_reloj.png}
+\end{table}
+
+\subsection{Selección del modelo}
+El objetivo del proyecto es una herramienta de tamizaje: identificar a qué menores vale la pena remitir a una evaluación clínica usando datos fáciles de obtener. Por eso, para escoger el modelo se tuvo en cuenta, en este orden, que supere con claridad a la referencia, que no deje pasar casos con riesgo, que no sea peor que las alternativas según las pruebas pareadas y que sea fácil de explicar y de aplicar. Con esos criterios se selecciona:
+
+\begin{itemize}
+\item \textbf{La formulación binaria.} Su AUC es de 0,76 tanto con 2.736 como con 996 menores, mientras que el multiclase baja de 0,40 a 0,36 de QWK al reducir los datos y prácticamente no detecta el nivel 3. Además, la pregunta binaria (remitir o no remitir) es la que importa en un tamizaje.
+\item \textbf{La regresión logística.} Tiene el mejor AUC en las dos estrategias binarias (0,762 y 0,765), McNemar no encuentra que los modelos más complejos sean mejores, y es la más fácil de interpretar, porque cada variable tiene un coeficiente que indica si aumenta o disminuye el riesgo. En el multiclase también es la que más casos de niveles 2 y 3 detecta.
+\item \textbf{Las variables sin acelerómetro.} Con las 47 variables de edad, sexo, medidas físicas, sueño y tiempo de pantalla se obtiene lo mismo que agregando el reloj, sin necesidad de pedirle al menor que lo use durante varios días.
+\item \textbf{Un umbral pensado para el tamizaje.} Con el umbral de 0,5 el modelo detecta entre el 61 y el 66~\% de los menores con riesgo. Para un tamizaje conviene un umbral más bajo, o mantener los pesos de clase balanceados (con los que se detecta el 70~\%), aceptando más falsas alarmas. La elección final del umbral debe acordarse con quien vaya a aplicar la herramienta.
+\end{itemize}
+
+\subsection{Conclusiones generales}
+\begin{enumerate}
+\item \textbf{Respuesta a la pregunta SMART.} Sí es posible clasificar de forma preliminar si un menor está en riesgo de uso problemático de internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener, pero con un desempeño moderado: un AUC de 0,76 en la versión binaria y un QWK de 0,40 en la de cuatro niveles. Es suficiente para apoyar la decisión de a quién evaluar, no para diagnosticar.
+\item \textbf{Hipótesis.} Las alteraciones del sueño sí se relacionan con el uso problemático: su asociación con el sii se mantiene al controlar la edad (correlación parcial de 0,24) y, en la importancia por permutación de la entrega anterior, fue una de las tres variables que más usó el modelo, junto con la edad y el tiempo de pantalla. La relación con los indicadores físicos es más débil de lo esperado: la mayor parte de su asociación con el sii se explica por la edad, y el acelerómetro no agregó información.
+\item \textbf{El modelo simple es tan bueno como los complejos.} En las cuatro estrategias los algoritmos quedan empatados dentro de la variación entre particiones, y McNemar no encuentra diferencias entre el mejor y los demás.
+\item \textbf{El ajuste de hiperparámetros aporta poco.} En multiclase no cambia el QWK y en binaria mejora el AUC en menos de 0,02. Lo que más cambia con el ajuste es el tipo de error (más recall a cambio de menos exactitud), no el desempeño global.
+\item \textbf{El acelerómetro, resumido por promedios, no vale la pena.} No mejora a los modelos que ya tienen las demás variables y, por sí solo, rinde menos y aporta poco más que la edad.
+\item \textbf{El nivel más severo es el más difícil.} Con 34 casos, el nivel 3 se confunde casi siempre con el nivel 2: los modelos lo ubican en la parte alta, pero no lo distinguen.
+\end{enumerate}
+
+\subsection{Limitaciones y trabajo futuro}
+\begin{itemize}
+\item Todos los resultados salen de validación cruzada sobre una sola base (Healthy Brain Network); no se contó con un conjunto de prueba externo con etiquetas.
+\item El sueño y el tiempo de pantalla son reportes del menor o de su familia, y el tiempo de pantalla está muy cerca de lo que se quiere predecir.
+\item El acelerómetro se resumió con promedios por franja horaria. Otras formas de resumirlo (variabilidad del movimiento, regularidad del sueño, patrones por hora) podrían tener información que aquí no se captó.
+\item Los 1.224 menores sin sii no se usaron. Asignarles una etiqueta con aprendizaje no supervisado sería una estimación y no un sii real, por lo que se deja como trabajo futuro con la debida validación.
+\item La elección del umbral de decisión se dejó planteada; definirla requiere conocer el contexto en que se aplicaría el tamizaje.
+\end{itemize}
+
+\subsection{Consideraciones éticas}
+Los modelos trabajan con datos de menores de edad y su resultado es una estimación de riesgo, no un diagnóstico. Una clasificación de ``riesgo'' no debe usarse para etiquetar a un menor ni para tomar decisiones sobre él sin la evaluación de un profesional. Con un recall cercano al 65~\% y una precisión cercana al 65~\%, uno de cada tres menores con riesgo no sería detectado y cerca de una de cada tres alertas sería una falsa alarma; por eso la herramienta solo tiene sentido como apoyo para priorizar evaluaciones, nunca como sustituto de ellas.
 
 
 \newpage

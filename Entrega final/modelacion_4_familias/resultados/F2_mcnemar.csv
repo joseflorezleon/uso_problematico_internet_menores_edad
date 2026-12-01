@@ -1,0 +1,15 @@
+A,B,Repetición,Menores,Aciertos A,Aciertos B,Solo A acierta,Solo B acierta,p (McNemar)
+Sin reloj · Regresión logística · base,Sin reloj · Regresión logística · ajustado,1,2736,1895,1906,111,122,0.5124
+Sin reloj · Regresión logística · base,Sin reloj · Regresión logística · ajustado,2,2736,1906,1912,134,140,0.7626
+Sin reloj · Gradient boosting · base,Sin reloj · Gradient boosting · ajustado,1,2736,1875,1895,100,120,0.2002
+Sin reloj · Gradient boosting · base,Sin reloj · Gradient boosting · ajustado,2,2736,1882,1905,100,123,0.1407
+Sin reloj · Bosque aleatorio · base,Sin reloj · Bosque aleatorio · ajustado,1,2736,1913,1913,96,96,0.9425
+Sin reloj · Bosque aleatorio · base,Sin reloj · Bosque aleatorio · ajustado,2,2736,1922,1909,118,105,0.4216
+Sin reloj · XGBoost · base,Sin reloj · XGBoost · ajustado,1,2736,1882,1900,128,146,0.3044
+Sin reloj · XGBoost · base,Sin reloj · XGBoost · ajustado,2,2736,1900,1930,110,140,0.0666
+Sin reloj · Regresión logística · ajustado,Sin reloj · Gradient boosting · ajustado,1,2736,1906,1895,185,174,0.5977
+Sin reloj · Regresión logística · ajustado,Sin reloj · Gradient boosting · ajustado,2,2736,1912,1905,183,176,0.7515
+Sin reloj · Regresión logística · ajustado,Sin reloj · Bosque aleatorio · ajustado,1,2736,1906,1913,191,198,0.761
+Sin reloj · Regresión logística · ajustado,Sin reloj · Bosque aleatorio · ajustado,2,2736,1912,1909,213,210,0.9225
+Sin reloj · Regresión logística · ajustado,Sin reloj · XGBoost · ajustado,1,2736,1906,1900,155,149,0.7743
+Sin reloj · Regresión logística · ajustado,Sin reloj · XGBoost · ajustado,2,2736,1912,1930,158,176,0.3523

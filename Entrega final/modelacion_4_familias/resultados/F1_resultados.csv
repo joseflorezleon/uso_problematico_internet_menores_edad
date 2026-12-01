@@ -1,0 +1,10 @@
+Familia,Conjunto,Modelo,Versión,QWK,F1 macro,Exactitud,Recall 2-3,Recall 3
+F1,Sin reloj,Mayoritaria,base,0.000 ± 0.000,0.184 ± 0.000,0.583 ± 0.001,0.000 ± 0.000,0.000 ± 0.000
+F1,Sin reloj,Regresión logística,base,0.383 ± 0.029,0.376 ± 0.023,0.525 ± 0.018,0.608 ± 0.053,0.386 ± 0.188
+F1,Sin reloj,Regresión logística,ajustado,0.375 ± 0.035,0.374 ± 0.026,0.522 ± 0.020,0.607 ± 0.063,0.429 ± 0.221
+F1,Sin reloj,Gradient boosting,base,0.385 ± 0.048,0.372 ± 0.037,0.543 ± 0.025,0.455 ± 0.055,0.119 ± 0.139
+F1,Sin reloj,Gradient boosting,ajustado,0.387 ± 0.047,0.367 ± 0.038,0.533 ± 0.032,0.483 ± 0.079,0.217 ± 0.225
+F1,Sin reloj,Bosque aleatorio,base,0.397 ± 0.031,0.383 ± 0.031,0.564 ± 0.024,0.380 ± 0.027,0.176 ± 0.175
+F1,Sin reloj,Bosque aleatorio,ajustado,0.399 ± 0.025,0.375 ± 0.035,0.534 ± 0.020,0.517 ± 0.043,0.212 ± 0.224
+F1,Sin reloj,XGBoost,base,0.390 ± 0.050,0.378 ± 0.032,0.546 ± 0.024,0.466 ± 0.051,0.133 ± 0.132
+F1,Sin reloj,XGBoost,ajustado,0.394 ± 0.038,0.384 ± 0.032,0.544 ± 0.029,0.487 ± 0.073,0.176 ± 0.180

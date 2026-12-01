@@ -1,0 +1,28 @@
+Familia,Conjunto,Modelo,Versión,AUC,Exactitud bal.,Recall 1,Precisión 1,F1 clase 1
+F4,Sin reloj,Mayoritaria,base,0.500 ± 0.000,0.500 ± 0.000,0.000 ± 0.000,0.000 ± 0.000,0.000 ± 0.000
+F4,Sin reloj,Regresión logística,base,0.756 ± 0.040,0.689 ± 0.033,0.684 ± 0.054,0.613 ± 0.038,0.646 ± 0.039
+F4,Sin reloj,Regresión logística,ajustado,0.764 ± 0.040,0.683 ± 0.028,0.622 ± 0.053,0.636 ± 0.046,0.627 ± 0.033
+F4,Sin reloj,Gradient boosting,base,0.728 ± 0.047,0.670 ± 0.037,0.657 ± 0.058,0.595 ± 0.041,0.624 ± 0.044
+F4,Sin reloj,Gradient boosting,ajustado,0.744 ± 0.046,0.669 ± 0.037,0.651 ± 0.096,0.600 ± 0.051,0.620 ± 0.050
+F4,Sin reloj,Bosque aleatorio,base,0.743 ± 0.035,0.677 ± 0.027,0.644 ± 0.049,0.613 ± 0.036,0.627 ± 0.032
+F4,Sin reloj,Bosque aleatorio,ajustado,0.752 ± 0.035,0.681 ± 0.020,0.662 ± 0.073,0.613 ± 0.028,0.634 ± 0.031
+F4,Sin reloj,XGBoost,base,0.740 ± 0.041,0.674 ± 0.028,0.637 ± 0.036,0.611 ± 0.034,0.623 ± 0.031
+F4,Sin reloj,XGBoost,ajustado,0.758 ± 0.046,0.687 ± 0.043,0.647 ± 0.104,0.629 ± 0.047,0.633 ± 0.058
+F4,Con reloj,Mayoritaria,base,0.500 ± 0.000,0.500 ± 0.000,0.000 ± 0.000,0.000 ± 0.000,0.000 ± 0.000
+F4,Con reloj,Regresión logística,base,0.759 ± 0.047,0.697 ± 0.041,0.692 ± 0.051,0.623 ± 0.052,0.655 ± 0.045
+F4,Con reloj,Regresión logística,ajustado,0.765 ± 0.048,0.697 ± 0.042,0.663 ± 0.072,0.638 ± 0.051,0.648 ± 0.049
+F4,Con reloj,Gradient boosting,base,0.732 ± 0.048,0.665 ± 0.043,0.648 ± 0.047,0.593 ± 0.054,0.618 ± 0.045
+F4,Con reloj,Gradient boosting,ajustado,0.746 ± 0.053,0.676 ± 0.043,0.657 ± 0.086,0.611 ± 0.064,0.628 ± 0.051
+F4,Con reloj,Bosque aleatorio,base,0.746 ± 0.046,0.679 ± 0.040,0.637 ± 0.072,0.619 ± 0.043,0.627 ± 0.051
+F4,Con reloj,Bosque aleatorio,ajustado,0.749 ± 0.044,0.670 ± 0.021,0.628 ± 0.082,0.612 ± 0.044,0.615 ± 0.033
+F4,Con reloj,XGBoost,base,0.737 ± 0.047,0.666 ± 0.045,0.634 ± 0.062,0.599 ± 0.051,0.615 ± 0.051
+F4,Con reloj,XGBoost,ajustado,0.755 ± 0.050,0.671 ± 0.033,0.616 ± 0.086,0.618 ± 0.045,0.613 ± 0.046
+F4,Solo reloj,Mayoritaria,base,0.500 ± 0.000,0.500 ± 0.000,0.000 ± 0.000,0.000 ± 0.000,0.000 ± 0.000
+F4,Solo reloj,Regresión logística,base,0.712 ± 0.055,0.669 ± 0.052,0.661 ± 0.076,0.593 ± 0.055,0.624 ± 0.059
+F4,Solo reloj,Regresión logística,ajustado,0.713 ± 0.058,0.663 ± 0.048,0.662 ± 0.066,0.584 ± 0.053,0.620 ± 0.053
+F4,Solo reloj,Gradient boosting,base,0.672 ± 0.045,0.634 ± 0.045,0.638 ± 0.080,0.548 ± 0.040,0.589 ± 0.055
+F4,Solo reloj,Gradient boosting,ajustado,0.701 ± 0.038,0.650 ± 0.024,0.638 ± 0.090,0.577 ± 0.041,0.601 ± 0.035
+F4,Solo reloj,Bosque aleatorio,base,0.695 ± 0.047,0.648 ± 0.041,0.616 ± 0.068,0.578 ± 0.046,0.595 ± 0.050
+F4,Solo reloj,Bosque aleatorio,ajustado,0.698 ± 0.053,0.648 ± 0.051,0.592 ± 0.130,0.587 ± 0.054,0.583 ± 0.080
+F4,Solo reloj,XGBoost,base,0.670 ± 0.041,0.625 ± 0.045,0.607 ± 0.077,0.547 ± 0.048,0.574 ± 0.055
+F4,Solo reloj,XGBoost,ajustado,0.704 ± 0.049,0.639 ± 0.035,0.587 ± 0.091,0.579 ± 0.050,0.578 ± 0.046

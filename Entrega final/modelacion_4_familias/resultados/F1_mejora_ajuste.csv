@@ -1,0 +1,5 @@
+Familia,Conjunto,Modelo,Cambio medio,Desv.,Particiones con mejora,p (Wilcoxon)
+F1,Sin reloj,Bosque aleatorio,0.003,0.023,7 de 10,0.625
+F1,Sin reloj,Gradient boosting,0.002,0.022,5 de 10,0.9219
+F1,Sin reloj,Regresión logística,-0.007,0.025,4 de 10,0.6953
+F1,Sin reloj,XGBoost,0.005,0.029,6 de 10,0.7695

@@ -1,0 +1,812 @@
+\documentclass[10pt,letterpaper]{article}
+
+% --- Soporte de Idioma y Codificación ---
+\usepackage[utf8]{inputenc}       
+\usepackage[T1]{fontenc}          
+\usepackage[spanish,es-tabla]{babel} 
+\addto\captionsspanish{\renewcommand{\abstractname}{Abstract}} %para que diga Abstract en vez de Resumen
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+
+% --- Símbolos Matemáticos Avanzados ---
+\usepackage{amsmath}              
+\usepackage{amsfonts}             
+\usepackage{amssymb}              
+\usepackage{amsthm}               
+
+% --- Tablas Mejoradas ---
+\usepackage{booktabs}             
+\usepackage{array}                
+\usepackage{multirow}             
+
+% --- Gestión de Márgenes ---
+\usepackage[margin=1in]{geometry} 
+
+% --- Gestión de Bibliografía con Natbib (Perfecto para tu BibTeX) ---
+\usepackage[numbers,sort&compress]{natbib} % Citas numéricas agrupadas automáticamente
+
+%landscape  y arbol
+\usepackage{pdflscape}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\tikzset{
+  base/.style={rectangle, rounded corners=3pt, align=left, font=\footnotesize,
+               inner sep=5pt, text width=5.5cm, minimum height=2.3cm, anchor=north},
+  efecto/.style={base, draw=efecto, line width=0.9pt, fill=white},
+  efsec/.style={base, draw=efecto!60, fill=efectosoft, minimum height=1.5cm, text width=7.3cm},
+  causa/.style={base, draw=causa, line width=0.9pt, fill=white, minimum height=3.2cm},
+  problema/.style={rectangle, rounded corners=4pt, fill=tronco, text=white,
+               align=center, font=\small\bfseries, text width=23.4cm, inner sep=9pt},
+  flecha/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=gray!70},
+  titulo/.style={font=\footnotesize\bfseries}
+}
+% ---------- Colores ----------
+\definecolor{efecto}{HTML}{B4462F}
+\definecolor{efectosoft}{HTML}{F8E7E2}
+\definecolor{causa}{HTML}{1F6F5C}
+\definecolor{causasoft}{HTML}{E2F1EC}
+\definecolor{tronco}{HTML}{1C2F3B}
+\definecolor{ambar}{HTML}{FBF0D9}
+
+%cronograma
+\usepackage{pgfgantt}
+%tablas
+ \usepackage{booktabs}
+ \usepackage{tabularx}
+%figuras de la modelación (resultados en modelacion_4_familias/figuras)
+\usepackage{graphicx}
+\usepackage{float}
+
+% --- Datos del Documento ---
+\title{Estudio de clasificación de uso inadecuado del internet como un problema de adicción por medio de parámetros fácilmente medibles}
+\author{Rafael Santiago Bedoya, Jose Ricardo Florez, \\ Wilson Panesso, Angie Gisselle Perez \\
+\texttt{Enlace Git:} \\ \url{https://github.com/joseflorezleon/uso_problematico_internet_menores_edad} \\
+\texttt{Enlace video:} \\ mivideo.com
+}
+\date{}                     % Inserta de forma automática la fecha actual en español
+
+% =========================================================================
+\begin{document}
+
+\maketitle                        % Genera el título automáticamente
+
+%\begin{abstract}
+
+
+%\end{abstract}
+
+%\tableofcontents
+
+\section{Introducción}
+Este trabajo presenta el análisis del caso de uso excesivo del internet en niños y adolescentes como un caso de adicción estudiando sus cambios comportamentales, para ello recorremos las definiciones y técnicas planteadas por expertos  \citep{bishopaddictions} y realizamos un recorrido sobre los posibles cambios comportamentales asociados, como parámetros de aptitud física, rendimiento físico y patrones de sueño que constituyen atributos de fácil medición \citep{lifestyle_changes}. También es importante considerar que factores de riesgo que pueden influir en la tendencia a caer en adicción, de esta forma este estudio busca proponer una clasificación preliminar basada en patrones fácilmente observables para aplicar de esta manera los estudios clínicos pertinentes para identificar la adicción.
+
+El reciente acuerdo que asumió META acerca de la adicción a las redes sociales por parte de menores involucra un cambio de paradigma donde el entorno es también responsable por esta problemática aportando una gran importancia de actualidad \citep{reuters2026meta}. Mostrando la importancia de la atención y la clasificación eficiente de uso indebido de internet para la apropiada respuesta del entorno, en particular de herramientas ágiles como el uso de clasificadores inteligentes en contextos masivos como lo son las redes sociales.
+
+\newpage
+\section{Objetivos}
+\begin{itemize}
+\item Desarrollar un clasificador basado en indicadores físicos y comportamentales de fácil medición para la detección preliminar del riesgo de uso problemático de internet en niños y adolescentes, como apoyo a la activación de protocolos de evaluación clínica y atención especializada.
+\end{itemize}
+
+\subsection{Objetivos específicos}
+\begin{itemize}
+\item Estudiar la caracterización de uso indebido del internet como una adicción de tipo comportamental.
+\item Caracterizar el uso problemático de internet como una posible adicción de tipo conductual, considerando sus consecuencias físicas, psicológicas y académicas en menores de edad, desde la educación primaria hasta la adolescencia y la transición a la educación superior. 
+\item Identificar los indicadores físicos, conductuales y de sueño de fácil medición, con mayor relevancia matemática y psicológica, para la detección preliminar del riesgo de uso problemático de internet, a partir de la evidencia científica y de los datos disponibles.
+\item Diseñar un clasificador ágil basado en los indicadores seleccionados, orientado a la detección preliminar del riesgo de uso problemático de internet y a su posible aplicación en entornos educativos, como herramienta de apoyo para la orientación de protocolos de evaluación clínica y atención especializada
+
+\end{itemize}
+
+\newpage
+\section{Estado del arte}
+Para iniciar la caracterización del problema a tratar es necesario comprenderlo desde los siguientes puntos:
+\begin{enumerate}
+\item Descripción de las problemáticas asociadas al uso inadecuado del internet en niños y adolescentes.
+\item Análisis de los criterios para definir una adicción.
+\item Caracterización del uso inadecuado del internet como una adicción.
+
+
+\end{enumerate}
+
+Definida la estructura de investigación iniciamos el proceso ordenado para definir el uso inadecuado del internet en menores.
+
+\subsection{Problemáticas asociadas al uso inadecuado del internet en niños y adolescentes}
+De acuerdo al estudio de 'eficacia académica percibida, crianza, uso de internet y comportamiento en la adolescencia'  \citep{eficacia_academica} el uso intensivo del internet puede contribuir a desarrollar problemas severos durante la adolescencia, tal como disfunciones psicosociales.  Otros estudios apuntan en la misma dirección: en Galicia (España), Rial et al. \citep{redes_sociales_gallegos} encuestaron a 2.339 adolescentes de secundaria y señalan que el uso excesivo de internet se traduce a menudo en conductas de riesgo, fracaso escolar y problemas familiares; y en Bello (Antioquia, Colombia), el estudio 'Impactos del Uso del Internet en Estudiantes de Media Académica' \citep{hurtado2024impactos} encontró, en estudiantes de grados décimo y once, comportamientos potencialmente adictivos asociados con efectos adversos en el rendimiento académico y en las interacciones sociales. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+Acerca de la problemática relacionada con el uso indebido del internet en niños y adolescentes, la documentación coincide en que existe un cambio conductual en los menores, siendo el punto más documentado la agresividad. Tur-Porcar et al. (2019) \citep{eficacia_academica} encontraron, en una muestra de 762 adolescentes de 12 a 17 años en Valencia, que quienes pasan más horas conectados en su tiempo libre presentan niveles más altos de agresividad reactiva, proactiva, física y verbal. La agresividad proactiva, deliberada e instrumental,  que los autores asocian con más fuerza al espacio virtual, y sugieren una posible relación con la intimidación, incluida la que ocurre dentro de la pareja adolescente (Cava y Buelga, 2018)\citep{eficacia_academica}. Así mismo el estudio 'Problematic internet use: A growing concern for adolescent health and well-being in a digital era'  \citep{dadi2024adolescents} complementan este punto al advertir que el ciberacoso puede desencadenar o agravar problemas de salud mental, sobre todo en adolescentes con predisposición genética.
+En cuanto a la impulsividad, el estudio longitudinal con universitarios de primer año en China \citep{mobile_addiction} muestra que un mayor uso problemático del celular se asocia con más activación de un sistema de impulso, que responde rápido a recompensas inmediatas, y con menor capacidad de control, que permite inhibir respuestas y sostener metas de largo plazo. Por otra parte \citep{dadi2024adolescents} ubica la pérdida de control sobre el uso como rasgo central del uso problemático, y \citep{eficacia_academica} cita a Echeburúa y Corral (2010) para sostener que el uso intensivo puede disminuir la capacidad de autocontrol emocional y conductual. En el terreno del ánimo \citep{dadi2024adolescents} reporta asociaciones con ansiedad, depresión y baja autoestima, aunque se trata de una revisión de literatura y no de datos propios. \citep{eficacia_academica} mide inestabilidad emocional en lugar de depresión clínica, y sus datos muestran que los adolescentes con más uso puntúan más alto en ese indicador. La relación también va en sentido inverso: la falta de control emocional lleva a usar más internet, sobre todo redes sociales, en busca de compañía y alivio de la soledad (Amiel y Sargent, 2004, citados en Tur-Porcar et al., 2019).
+El aislamiento y la soledad son otro punto recurrente. \citep{dadi2024adolescents} sostiene que el uso excesivo puede aumentar la soledad, sobre todo cuando reemplaza la interacción cara a cara, y \citep{eficacia_academica} advierte que puede fomentar el desinterés por otras áreas de la vida y reducir las oportunidades de relaciones más directas (Wilson, Gottfredson y Najaka, 2001, citados en Tur-Porcar et al., 2019). Los adolescentes con uso intensivo también tienen más riesgo de afiliarse a pares rebeldes, aunque no está claro si las redes acercan a esos grupos o si la cercanía con ellos aumenta el uso (Zhu et al., 2015, citados en Tur-Porcar et al., 2019). \citep{dadi2024adolescents} añade que el secreto y el engaño asociados al consumo de contenido sexual en línea pueden deteriorar la intimidad y la confianza. Sobre el sueño y la imagen corporal, el mismo texto vincula ese consumo con peor calidad del sueño y señala que los medios digitales amplifican normas que idealizan ciertos cuerpos, asociadas con dismorfia corporal y trastornos alimentarios. \citep{eficacia_academica} no mide sueño ni imagen corporal, y el estudio universitario solo propone el desplazamiento del sueño como señal de alerta, así que esta parte descansa sobre todo en la revisión de \citep{dadi2024adolescents}.
+En lo académico, \citep{eficacia_academica} encontró que, entre quienes usan internet entre 0 y 3 horas semanales en ocio y quienes usan entre 12 y 98 horas, la autoeficacia académica percibida baja de 7,58 a 6,23 en una escala de 1 a 10, con un efecto que los autores consideran grande. También empeoran la motivación, el ritmo de trabajo y la asistencia a clase, y quienes abandonan tareas que exigen esfuerzo sostenido tienen más riesgo de ausentarse y de no completar la educación básica (Wilson et al., 2001, citados en Tur-Porcar et al., 2019). El uso académico de internet, en cambio, no siempre perjudica: la literatura citada es contradictoria y el resultado depende en parte del fin para el que se usa.
+La exposición a contenido sexual merece atención aparte. \citep{dadi2024adolescents} reporta, a partir de los estudios que revisan, que entre 23\% y 63\% de los adolescentes de 7 a 17 años declara haber consumido pornografía, un rango amplio que conviene leer con cautela. Además, el estigma y las normas culturales o religiosas dificultan que muchos pidan ayuda, y los signos suelen ser sutiles. El riesgo es mayor en países de ingresos bajos y medios, donde la base de usuarios jóvenes crece rápido, la regulación es limitada y el uso aumentó durante la pandemia.
+Conviene leer estos resultados con cautela, porque son asociaciones y no causas. \citep{eficacia_academica} reconoce que su diseño transversal no permite inferir causalidad, y el estudio longitudinal no analiza si una mala adaptación lleva a más uso. Tanto \citep{mobile_addiction} como \citep{dadi2024adolescents}, insisten en que el tiempo de uso no basta para hablar de adicción: lo que importa es la pérdida de control y la interferencia con la vida diaria. Los cuadros graves son minoritarios: en videojuegos, en 13 países europeos, 1,6\% de los adolescentes presentaba un trastorno grave y 5,1\% estaba en riesgo (Müller et al., 2015, citados en Tur-Porcar et al., 2019). Por último, los datos sobre universitarios no son directamente aplicables a menores, y todas las fuentes dependen en buena parte de autoinformes.
+En conjunto, el impacto del internet en los menores es real pero no uniforme. El riesgo se concentra en el uso que pierde control y desplaza otras actividades, y se agrava cuando hay poca supervisión familiar, pares que refuerzan conductas de riesgo o malestar emocional previo. Las tres fuentes coinciden en que la respuesta debe ser integral: educación digital, apoyo familiar, detección temprana que vaya más allá del tiempo de uso y evaluación rigurosa de las intervenciones.
+
+\subsection{Descripción de los criterios de adicción}
+Como se estableció anteriormente, el criterio solo de tiempo de exposición no constituye evidencia suficiente para definir una posible adicción al internet, por ello basándose en el experto en adicciones F.M. Bishop \citep{bishopaddictions}, el autor plantea que el desarrollo del comportamiento adictivo no solo se mide por su inversión desmedida en el tiempo, sino también por la reestructuración cognitiva del sujeto. Es decir, cuando la persona asume que la actividad es un requisito indispensable para su equilibrio y de esta manera cualquier privación interrumpe directamente su capacidad de funcionamiento cotidiano.
+
+Por lo cual es posible sintetizar los criterios para el planteamiento de una posible adicción al internet de la siguiente manera:
+
+
+\begin{enumerate}
+\item Inversión desmedida en el tiempo, es decir, tiempo significativo de uso de internet.
+\item El sujeto involucra el uso de internet en su rutina cotidiana y no puede evitar hacerlo.
+\item Si el sujeto es privado del uso de internet, su capacidad de funcionamiento cotidiano es alterado.
+\end{enumerate}
+
+Esta condición es sencilla de medir ya que bastaría con supervisar la cantidad de tiempo de uso del internet, sin embargo, son las siguientes condiciones las que dificultan un poco más la medición.  
+
+\subsection{Caracterización del uso inadecuado del internet como una adicción}
+De acuerdo a la literatura, \citep{griffithsbehavioural} las adicciones de abuso de sustancias y las comportamentales como es el caso del uso indebido del internet visto como una adicción, deben evaluarse por sus similitudes y no por sus diferencias, es decir las modificaciones comportamentales de las adicciones típicas pueden existir en una posible adicción al internet. De esta manera es posible clasificar la posible existencia de una adicción observando criterios fácilmente medibles como los cambios de comportamiento, buscando modificaciones descritas en la sección 3.1.
+
+
+\newpage
+\section{Análisis del problema: árbol del problema}
+Sintetizando la información de fácil medición y la problemática descrita de la adicción al internet en niños y adolescentes, se plantea que el análisis clínico para la población completa es de poca viabilidad debido a la extensión y al requerimiento de personal calificado en el tema. Por ello ofrecemos el siguiente árbol donde se describen las consecuencias sobre la población así como también una breve noción del impacto sobre el tipo de población.
+
+De acuerdo al árbol del problema se evidencia la necesidad de una herramienta preliminar para dirigir adecuadamente los recursos y lograr una mejor proporción de diagnósticos. Reduciendo el número de casos no diagnosticados y permitiendo activar los protocolos donde se requieran.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+{\large\bfseries Árbol de problemas}\\[4pt]
+
+\vfill
+\begin{center} % LINEA PARA CENTRAR EL ARBOL
+
+\resizebox{\linewidth}{!}{ %RESIZE PARA QUE QUEPA
+
+\begin{tikzpicture}[node distance=0.45cm and 0.35cm]
+ 
+% ----- Problema central -----
+\node[problema] (P) {PROBLEMA CENTRAL\\[3pt]
+\normalfont\small Detección tardía del uso problemático de internet (UPI) en niños y adolescentes,
+porque su medición depende de evaluaciones clínicas complejas y poco accesibles, y no se
+aprovechan indicadores físicos de bajo costo como señal temprana.};
+ 
+% ----- Efectos directos -----
+\node[efecto, above=1.0cm of P.north west, anchor=south west, xshift=0.1cm] (E1)
+  {\textcolor{efecto}{\textbf{E1. Intervención tardía}}
+   \begin{itemize}
+     \item Hábitos digitales nocivos se consolidan antes de detectarse
+     \item Se actúa cuando ya hay síntomas clínicos
+   \end{itemize}};
+\node[efecto, right=of E1.north east, anchor=north west] (E2)
+  {\textcolor{efecto}{\textbf{E2. Deterioro de la salud mental}}
+   \begin{itemize}
+     \item Mayor prevalencia de depresión y ansiedad
+     \item Alteraciones del sueño
+   \end{itemize}};
+\node[efecto, right=of E2.north east, anchor=north west] (E3)
+  {\textcolor{efecto}{\textbf{E3. Deterioro de la salud física}}
+   \begin{itemize}
+     \item Sedentarismo, mala postura, dieta irregular
+     \item Menor aptitud cardiovascular
+   \end{itemize}};
+\node[efecto, right=of E3.north east, anchor=north west] (E4)
+  {\textcolor{efecto}{\textbf{E4. Casos subdiagnosticados}}
+   \begin{itemize}
+     \item UPI invisible detrás de otros diagnósticos
+     \item Sin línea base de prevalencia real
+   \end{itemize}};
+ 
+% ----- Efectos secundarios -----
+\node[efsec, above=0.9cm of E1.north west, anchor=south west, xshift=0cm] (S1)
+  {\textbf{Mayores costos} para familias y sistema de salud; políticas publicas sin datos para focalizar};
+\node[efsec, right=0.4cm of S1.north east, anchor=north west] (S2)
+  {\textbf{Bajo desempeño escolar y social}: menor funcionamiento global (CGAS), aislamiento};
+\node[efsec, right=0.4cm of S2.north east, anchor=north west] (S3)
+  {\textbf{Más inequidad}: familias sin acceso a especialistas quedan sin diagnóstico};
+ 
+% ----- Causas -----
+\node[causa, below=1.0cm of P.south west, anchor=north west, xshift=0.1cm] (C1)
+  {\textcolor{causa}{\textbf{C1. Dependencia de evaluaciones clínicas especializadas}}
+   \begin{itemize}
+     \item PCIAT (20 ítems) requiere aplicación profesional
+     \item Escasez de especialistas en salud mental infantil
+     \item Barreras de acceso, culturales y lingüísticas
+   \end{itemize}};
+\node[causa, right=of C1.north east, anchor=north west] (C2)
+  {\textcolor{causa}{\textbf{C2. El UPI no se mide directamente}}
+   \begin{itemize}
+     \item Se infiere por sus consecuencias (depresión, ansiedad)
+     \item Sin tamizaje en colegios ni atención primaria
+     \item Baja conciencia de padres sobre señales de alerta
+   \end{itemize}};
+\node[causa, right=of C2.north east, anchor=north west] (C3)
+  {\textcolor{causa}{\textbf{C3. Subutilización de indicadores físicos accesibles}}
+   \begin{itemize}
+     \item FitnessGram, bioimpedancia y actigrafía no se conectan con la salud digital
+     \item No hay modelos que relacionen actividad, sueño y composición corporal con el UPI
+   \end{itemize}};
+\node[causa, right=of C3.north east, anchor=north west] (C4)
+  {\textcolor{causa}{\textbf{C4. Datos incompletos y heterogéneos}}
+   \begin{itemize}
+     \item Muchas mediciones faltantes
+     \item sii ausente en parte del entrenamiento
+     \item Actigrafía solo en un subconjunto (parquet vs csv)
+     \item Clases desbalanceadas
+   \end{itemize}};
+ 
+% ----- Flechas: causas -> problema -> efectos -> secundarios -----
+\foreach \c in {C1,C2,C3,C4} \draw[flecha, draw=causa] (\c.north) -- (\c.north |- P.south);
+\foreach \e in {E1,E2,E3,E4} \draw[flecha, draw=efecto] (\e.south |- P.north) -- (\e.south);
+\draw[flecha, draw=efecto!70] (E1.north) -- (S1.south);
+\draw[flecha, draw=efecto!70] (E2.north) -- (S1.south);
+\draw[flecha, draw=efecto!70] (E4.north) -- (S3.south);
+\draw[flecha, draw=efecto!70] (E2.north) -- (S2.south);
+\draw[flecha, draw=efecto!70] (E3.north) -- (S2.south);
+ 
+% ----- Etiquetas laterales -----
+\node[titulo, text=efecto, rotate=90, left=0.15cm of S1.west, anchor=south] {EFECTOS};
+\node[titulo, text=causa, rotate=90, left=0.15cm of C1.west, anchor=south] {CAUSAS};
+ 
+\end{tikzpicture}
+
+} %CIERRE RESIZE
+
+\end{center}
+
+\end{center}
+\vfill
+
+\end{landscape}
+\section{Pregunta Smart}
+¿Es posible clasificar mediante modelos de IA de forma preliminar si un menor está en riesgo de desarrollar una adicción al internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener?
+
+
+\newpage
+
+
+%--------------------------------------------------------------------------------------------------------
+\section{Análisis exploratorio de
+datos}\label{anuxe1lisis-exploratorio-de-datos}
+
+En el presente documento se cuenta la estructura y la forma general de
+los datos obtenidos sobre el uso problemático de internet en niños y
+adolescentes. Se presentan las variables conocidas, y se explora su
+distribución general y posible influencia sobre el criterio ``Severity
+Impairment Index'' a partir de ahora ``sii''.
+
+Finalmente se estudia de forma preliminar, que tipo de datos tienen una
+mayor influencia a la hora de clasificar de forma apropiada la severidad
+del uso inapropiado. La selección de estas variables tiene en cuenta
+tanto su análisis exploratorio de sus datos como también la teoría
+presentada en el informe anterior que trataba de forma detallada los
+cambios de comportamiento asociados a una posible adicción.
+
+
+
+\subsection{Hipótesis}\label{hipuxf3tesis}
+
+\begin{itemize}
+\item
+  Existe una relación entre los indicadores físicos y el desarrollo de
+  uso problemático de internet.
+\item
+  Existe una relación entre las alteraciones del sueño y el uso
+  problemático del internet.
+\end{itemize}
+
+\subsection{Los datos}\label{los-datos}
+
+Se trabajó con los datos del Healthy Brain Network del Child Mind
+Institute, publicados en la competencia de Kaggle sobre uso problemático
+de internet en niños y adolescentes. El archivo de entrenamiento tiene
+3.960 menores de 5 a 22 años (edad promedio de 10,4 años) con mediciones
+físicas, cuestionarios y datos demográficos. Estos datos tabulares
+contienen también para 996 de los participantes, el registro de un
+acelerómetro con la capacidad de registrar cada minuto movimiento,
+ángulo, luz y registrarlo teniendo en cuenta hora y fecha exacta.
+Utilizando esta información, se generó una base de datos enriquecida que
+agrega de forma agrupada la información pertinente registrada por el
+dispositivo para los participantes asignados.
+
+La variable objetivo a predecir es el índice ``sii'', que tiene cuatro
+clases: 0 ninguno, 1 severidad leve, 2 moderado y 3 severo. De los 3.960
+menores, 1.224 (31 \%) no tienen una etiqueta ``sii'' asignada, por lo
+cual de forma directa estos datos no pueden ser utilizados para realizar
+un modelo de aprendizaje supervisado, dejando de forma inicial tan solo
+2.736 registros. Cabe resaltar que es posible explorar en la futura
+modelación la posibilidad de asignar estas clases por medio de modelos
+de aprendizaje no supervisado, con el objetivo de incrementar las
+métricas de los posibles modelos. Por otra parte, los registros de
+Kaggle, separan datos de entrenamiento y datos de prueba. Sin embargo,
+los datos de prueba sugeridos no tienen etiqueta ``sii'', por lo cual
+los protocolos de evaluación se realizarán por completo sobre el
+conjunto inicial designado como ``train'' por Kaggle.
+
+\subsection{Análisis}\label{anuxe1lisis}
+
+\subsubsection{Clases desbalanceadas}\label{clases-desbalanceadas}
+
+El 58,3 \% de los menores está en el nivel 0, el 26,7 \% en el 1, el
+13,8 \% en el 2 y solo el 1,2 \% (34 menores) en el nivel 3. Un modelo
+baseline que asigna siempre a la clase ``0'' acertaría casi 6 de cada 10
+veces, por lo cual es importante la verificación de métricas adicionales
+a la exactitud, especialmente asociadas a las clases de mayor severidad.
+Además, como solo hay 34 registros de clase 3, esa clase es la más
+difícil de evaluar: en las tablas se reporta el recall de los niveles 2
+y 3 juntos y, aparte, en la sección~\ref{sec:f1} el recall del nivel 3 solo.
+
+\includegraphics[width=4.9in,height=2.695in]{../media/image1.png}
+
+Figura 1. Distribución del sii entre los menores con etiqueta.
+
+\subsubsection{El ``sii'' se calcula a partir del
+PCIAT}\label{el-sii-se-calcula-a-partir-del-pciat}
+
+El ``sii'' no es una medición independiente: sale de sumar las
+respuestas del cuestionario PCIAT, y sus niveles son rangos exactos de
+ese puntaje total (0 a 30 es ninguno, 31 a 49 leve, 50 a 79 moderado y
+80 o más severo). Por eso las 22 columnas del PCIAT no pueden usarse
+como variables predictoras, ya que no son datos conocidos a priori para
+generar una clasificación, en otras palabras, son variables que
+generarían ``data leakage''. A modo de confirmación, el archivo de
+prueba de Kaggle no incluye tampoco estas columnas, lo cual confirma que
+no tendría sentido utilizarla como variable predictora.
+
+\subsubsection{La edad confunde buena parte de las demás
+variables}\label{la-edad-confunde-buena-parte-de-las-demuxe1s-variables}
+
+La edad es una variable conocida que tiene una asociación con el
+``sii'', al observar grupos de edad y observar el índice de severidad.
+Se puede evidenciar que las clases de mayor severidad, o bien aparecen o
+se incrementan en la proporción de los grupos de edades superiores. Un
+ejemplo es la comparación del grupo de edad entre los ``5-7 años'' con
+el grupo mayor entre ``17-22 años''. En el primer grupo la clase
+dominantes es la clase 0 o más sana, sin embargo, en el grupo de mayor
+edad, la proporción de la clase 0 disminuye y aumentan las clases de
+mayor severidad. De esta observación se puede inferir que el análisis
+por grupos de edad ofrece información para la correcta clasificación de
+las clases de severidad.
+
+\includegraphics[width=4.9in,height=2.695in]{../media/image2.png}
+
+Figura 2. Composición del sii por grupo de edad.
+
+Así mismo, al contrastar las variables de aptitud física (altura, peso,
+resistencia física, índice de masa corporal y contenido mineral óseo),
+se observa que, de forma aislada, parecen influir en la clasificación de
+las clases ``sii''. Sin embargo, al considerar los grupos de edad, la
+capacidad de clasificación de cada una de estas variables disminuye, lo
+que sugiere que es la edad, en realidad, la que aporta el criterio de
+clasificación.
+
+Es necesario resaltar que la comparación que se muestra en la figura 3
+utiliza como criterio de comparación la correlación de Spearman que, si
+bien puede capturar relaciones no lineales, asume monotonía. Por lo
+tanto, si bien se puede inferir que la edad agrupa las variables
+físicas, en la modelación pueden encontrarse relaciones no monótonas con
+las variables descartadas que aporten criterio de clasificación
+
+\includegraphics[width=6.49886in,height=4.67105in]{../media/image3.png}
+
+Figura 3. Correlación con el ``sii'' antes y después de controlar la edad
+(las 13 variables con mayor correlación parcial).
+
+\subsubsection{Las variables de sueño}\label{las-variables-de-sueno}
+
+Como se observa de la revisión teórica, en las alteraciones severas de
+la conducta, como el uso excesivo de internet, el cambio en los patrones
+de sueño es un criterio de alta importancia. Por ello, se examinaron las
+variables de la base de datos que evalúan el sueño. Como muestra la
+figura 4, las clases de mayor severidad se concentran en los puntajes
+más altos de trastorno del sueño: la mediana del puntaje pasa de 53 en el
+nivel 0 a 56, 62 y 68 en los niveles 1, 2 y 3. Este comportamiento es esperable y
+consistente con la teoría, por lo que resulta pertinente incluir la
+variable que mide un posible trastorno del sueño en la clasificación del
+``sii''.
+
+\includegraphics[width=5in]{figuras/latex/fig_sueno_sds.png}
+
+Figura 4. Gráfico de cajas y bigotes para la medición del puntaje total
+de trastornos de sueño (SDS, puntaje T) según el nivel de sii.
+
+\subsubsection{Horas de uso de
+internet}\label{horas-de-uso-de-internet}
+
+Otro criterio evaluado en la revisión bibliográfica se refiere a la
+magnitud de la actividad en la que se sospecha una adicción, si bien el
+uso indebido o excesivo no equivale directamente a una posible adicción,
+si es posible utilizar algunos criterios como posibles indicadores. Dado
+que se busca clasificar un índice de severidad asociado al uso excesivo
+del internet, resulta natural observar el tiempo total de exposición.
+
+El tiempo de uso no está medido en horas exactas sino en cuatro
+categorías que reportan el menor o su familia: menos de 1 hora al día,
+cerca de 1 hora, cerca de 2 horas y más de 3 horas. Similar a como se
+observa en la edad, a mayor exposición al internet se incrementa la
+proporción de las clases de mayor severidad: el porcentaje de menores
+con nivel 2 o 3 pasa de 6,5 \% entre quienes usan menos de 1 hora a 37,8
+\% entre quienes usan más de 3 horas (Figura 5). Esto es consistente con
+la teoría y natural para tener en cuenta en la correcta clasificación.
+
+\includegraphics[width=6.5in,height=3.575in]{../media/image4.jpeg}
+
+Figura 5. Porcentaje de menores con sii en nivel 2 o 3, según el tiempo
+diario frente a una pantalla (categoría reportada).
+
+
+
+\subsubsection{Los datos faltantes no son
+aleatorios}\label{los-datos-faltantes-no-son-aleatorios}
+
+De las 65 variables que podrían servir como predictoras, 20 tienen más
+de la mitad de los datos vacíos y 10 más del 75 \%. Buena parte de esos
+vacíos tiene explicación: el cuestionario de actividad para niños
+(PAQ\_C) solo se aplicó entre los 8 y 13 años y el de adolescentes
+(PAQ\_A) casi solo desde los 14, y la prueba de resistencia en cinta
+solo se hizo a menores de 14 años. Es decir que son vacíos que dependen
+de la edad y del instrumento, no descuidos al azar. Así mismo, el
+acelerómetro cubre solo a 996 menores (25 \%) y, entre ellos, el nivel 3
+tiene 10 casos.
+
+\includegraphics[width=5in,height=3.06452in]{../media/image5.png}
+
+Figura 6. Porcentaje de menores con dato en cada bloque de variables,
+por grupo de edad.
+
+\subsubsection{Calidad de los datos}\label{calidad-de-los-datos}
+
+Se encontraron valores que en realidad son datos errados: un puntaje
+CGAS de 999 y ceros en el IMC (7 casos), en el peso (61) y en la presión
+arterial (1 caso). Estos datos es necesario tratarlos como datos
+faltantes para una futura modelación. También hay 190 filas casi vacías
+(con 3 columnas llenas) que no tienen ``sii'', y 300 menores con
+etiqueta que tienen más del 70 \% de las variables vacías. La estatura y
+el peso están en medición imperial (el IMC reportado coincide con la
+fórmula en esas unidades). Por último, las variables de bioimpedancia
+son muy redundantes entre sí: 14 de sus 91 pares tienen una correlación
+mayor a 0,95. Esto sugiere que, en caso de incluirlas, debe elegirse
+cuál de ellas genera una mejor clasificación.
+
+\includegraphics[width=6.5in,height=5.125in]{../media/image6.png}
+
+Figura 7. Correlación entre las variables de bioimpedancia (BIA).
+
+\subsubsection{Sexo}\label{sexo}
+
+El sexo (codificado 0 y 1) se relaciona con el ``sii'' de forma
+estadísticamente significativa (chi-cuadrado de 27,6, p menor a 0,001).
+En el sexo con código 0, el 17,4 \% de los menores está en el nivel 2 o
+3, frente al 11,0 \% en el código 1. Hay que tener en cuenta que el
+grupo con código 0 es más numeroso (1.739 frente a 997).
+
+\includegraphics[width=4.7in,height=2.66333in]{../media/image7.png}
+
+Figura 8. Porcentaje de menores en cada nivel de sii, según el sexo.
+
+\subsubsection{Datos acelerómetro}\label{datos-aceleruxf3metro}
+
+Para 996 participantes adicionalmente se cuenta con un registro de un
+acelerómetro que portaron en su muñeca por un tiempo determinado.
+
+Inicialmente solo se obtienen los datos tabulares de cuestionarios, sin
+embargo, es importante integrar la información del acelerómetro de
+muñeca, para ello se crearon nuevas columnas con los siguientes
+criterios a partir de las variables:
+
+\begin{itemize}
+\item
+  enmo: representa movimiento total (en los ejes X,Y,Z).
+\item
+  time\_of\_day: el registro del momento del día de la información, es
+  importante para separar actividades diurnas de trasnocho.
+\item
+  anglez: el ángulo en que se encuentra el dispositivo de la muñeca,
+  sirve para detectar sueño vs actividad con celular en las noches.
+\item
+  light: detecta luz, en el día queremos actividad, en la noche nos
+  sirve para detectar luz de pantallas.
+\item
+  weekday: el día se la semana de la medición, puede ser de importancia
+  discriminar días escolares de fines de semana.
+\item
+  quarter: corresponde al trimestre de las mediciones.
+\end{itemize}
+
+Usando estos datos se generan las siguientes columnas:
+
+\begin{itemize}
+\item
+  enmo\_general\_semana: promedio de movimiento general todo el día
+  entre semana.
+\item
+  enmo\_general\_fin\_de\_semana: promedio de movimiento general todo el
+  día en sábado y domingo.
+\item
+  enmo\_madrugada: promedio de movimiento en horas de la noche (12am a
+  5am), nuestro objetivo es detectar trasnocho.
+\item
+  enmo\_libre: promedio de actividad en horas libres (3pm que finaliza
+  el horario escolar a 10pm)
+\item
+  anglez\_madrugada: cambios de la medición en las horas que se esperan
+  de sueño (esperamos poca actividad, muchos cambios de ángulo sugieren
+  uso de celular)
+\item
+  light\_dia: promedio de luz recibido en horas del día (7am a 6pm)
+\item
+  light\_madrugada: promedio de luz entre 12am y 5am, sugiere exposición
+  a luz de pantalla en la madrugada.
+\end{itemize}
+
+Consideración de estaciones: debido a que es poco probable que un
+participante use el dispositivo un año completo, no se consideran
+inicialmente las estaciones. En caso que el análisis lo requiera más
+adelante es posible tener en cuenta este criterio.
+
+Finalmente, al verificar la alta cantidad de datos faltantes en la
+madrugada se puede tabular la siguiente gráfica
+
+\includegraphics[width=6.5in,height=3.125in]{../media/image8.png}
+
+Figura 9. Correlación parcial con el sii de las variables del
+acelerómetro, controlando la edad (madrugada en naranja y día en azul).
+
+Es importante resaltar que existen menos registros en la madrugada que
+pueden ser explicados mediante la posibilidad que el menor no use el
+dispositivo en la noche. Sin embargo, la medición de actividad ``enmo''
+parece ser de importancia, si bien se observa un índice bastante débil
+es necesario tener en cuenta que tan solo son 996 participantes los que
+tienen este tipo de registros, así mismo, se espera una relación entre
+la actividad y el uso indebido del internet, especialmente en caso de
+sedentarismo.
+
+\newpage
+\section{Metodología}
+Teniendo en cuenta la naturaleza de los datos estudiada anteriormente, que incluye un severo desbalance de clases y un subconjunto de menores que cuenta además con la información del acelerómetro, proponemos cuatro estrategias de modelación:
+\begin{itemize}
+\item \textbf{Multiclase con todos los datos etiquetados:} se predicen los 4 niveles del sii con los 2.736 menores que tienen etiqueta.
+\item \textbf{Binaria con todos los datos etiquetados:} la clase 0 reúne a los menores sin criterio de alarma (sii = 0) y la clase 1 agrupa los niveles 1, 2 y 3 (algún nivel de riesgo). Se usan los mismos 2.736 menores.
+\item \textbf{Multiclase con los datos del acelerómetro:} se predicen los 4 niveles del sii usando únicamente los 996 menores que tienen registro del acelerómetro.
+\item \textbf{Binaria con los datos del acelerómetro:} la misma agrupación de la estrategia binaria, con los 996 menores que tienen registro del acelerómetro.
+\end{itemize}
+
+El objetivo de la versión binaria es atacar el desbalance de clases encontrado en el análisis exploratorio. Con esta agrupación la clase 0 incluye el 58,3~\% de los datos y la clase 1 el 41,7~\%; aunque las clases siguen desbalanceadas, la diferencia es mucho menor que en la versión multiclase, donde el nivel 3 representa apenas el 1,2~\% (34 menores). Además, la pregunta binaria es la que más se acerca al uso que se le daría a la herramienta: decidir a quién vale la pena remitir a una evaluación clínica.
+
+En cuanto al acelerómetro, los menores que tienen este registro son una cuarta parte de la muestra (996 de 3.960), por lo que imputar sus variables para los demás no sería apropiado. Por eso las estrategias 3 y 4 se trabajan únicamente con esos 996 menores. Para saber si el acelerómetro realmente mejora la clasificación, no se compara contra el modelo de los 2.736 (son otras personas y otro tamaño de muestra), sino que, dentro de los mismos 996 menores y las mismas particiones, se entrena el modelo sin las variables del reloj, con ellas, y solo con ellas más la edad y el sexo. Si el modelo con reloj superara al modelo sin reloj, se podría resaltar la importancia de este dispositivo para mejorar la calidad de los datos.
+
+En las cuatro estrategias se usan los mismos algoritmos de aprendizaje supervisado (regresión logística, gradient boosting, bosque aleatorio y XGBoost), el mismo procesamiento de los datos y el mismo protocolo de evaluación con validación cruzada, que se describen en las secciones~\ref{sec:pipeline} y~\ref{sec:protocolo}.
+
+
+\subsection{Procesamiento de datos a través de un pipeline}\label{sec:pipeline}
+Para realizar el preprocesamiento de los datos, teniendo en cuenta datos faltantes y ruido identificado en el análisis exploratorio, se realizaron los siguientes pasos dentro de un pipeline:
+\begin{table}[htbp]
+\centering
+\caption{Pasos dentro del \textit{pipeline} (se repite en cada partición)}
+\label{tab:pasos_pipeline}
+\renewcommand{\arraystretch}{1.3} % Da un poco más de espacio vertical entre filas
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\toprule
+\textbf{Paso} & \textbf{Qué hace} & \textbf{Qué aprende del entrenamiento} & \textbf{En qué modelos} \\ 
+\midrule
+1. Imputar & Rellena cada vacío con la mediana de esa variable & La mediana de cada variable & Regresión logística y random forest \\ 
+\addlinespace
+2. Indicador de faltante & Agrega una columna 0/1 por cada variable con vacíos, que marca si el dato faltaba & Qué variables tienen vacíos & Regresión logística y random forest \\ 
+\addlinespace
+3. Escalar & Pone todas las variables en la misma escala (media 0, desviación 1) & La media y la desviación de cada variable & Solo regresión logística \\ 
+\addlinespace
+4. Modelo & Entrena el clasificador & Los coeficientes o los árboles & Todos \\ 
+\bottomrule
+\end{tabularx}
+\end{table} 
+
+Es necesario especificar que las transformaciones que aprenden de los datos (imputación por mediana, indicadores de dato faltante y escalado) se incluyeron dentro de un pipeline junto con el modelo. Este pipeline completo es el que recibe la validación cruzada, de modo que en cada partición la mediana, la media y la desviación se calculan únicamente con los datos de entrenamiento y luego se aplican a los de prueba. Como evidencia, la Tabla~\ref{tab:imputacion} compara la mediana usada por el imputador con la del entrenamiento, la de la prueba y la de todos los datos: coincide siempre con la del entrenamiento y cambia entre particiones, lo que muestra que los datos de prueba no intervienen en la imputación. Los modelos basados en gradient boosting y XGBoost no requieren imputación, ya que manejan los valores faltantes de forma nativa. Las reglas que no aprenden de los datos, como descartar las columnas del PCIAT o marcar como vacíos los valores imposibles, se aplicaron antes de la partición.
+
+\begin{table}[H]
+\centering
+\caption{Mediana usada por el imputador frente a las medianas del entrenamiento, la prueba y todos los datos, en dos particiones distintas de la validación cruzada (regresión logística, 2.736 menores).}
+\label{tab:imputacion}
+\small
+\begin{tabular}{@{} c l c c c c c @{}}
+\toprule
+\textbf{Partición} & \textbf{Variable} & \textbf{\% vacío} & \textbf{Imputador} & \textbf{Entrenamiento} & \textbf{Prueba} & \textbf{Todos los datos} \\
+\midrule
+1 & Actividad adolescentes (PAQ\_A) & 86,7 & \textbf{2,11} & \textbf{2,11} & 1,95 & 2,08 \\
+1 & Resistencia en cinta (segundos) & 73,4 & \textbf{29,0} & \textbf{29,0} & 25,0 & 28,0 \\
+1 & Fuerza de agarre (FGC\_GSD) & 68,2 & \textbf{20,90} & \textbf{20,90} & 20,25 & 20,80 \\
+\addlinespace
+2 & Actividad adolescentes (PAQ\_A) & 86,7 & \textbf{2,03} & \textbf{2,03} & 2,18 & 2,08 \\
+2 & Resistencia en cinta (segundos) & 73,4 & \textbf{30,0} & \textbf{30,0} & 22,0 & 28,0 \\
+2 & Fuerza de agarre (FGC\_GSD) & 68,2 & \textbf{20,90} & \textbf{20,90} & 20,40 & 20,80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Si la imputación se hubiera hecho antes de partir los datos, el imputador usaría siempre la mediana de todos los datos (por ejemplo, 2,08 en la actividad de adolescentes). En cambio, usa 2,11 en la primera partición y 2,03 en la segunda, que son exactamente las medianas de cada entrenamiento.
+
+\subsection{Protocolo de evaluación y ajuste de hiperparámetros}\label{sec:protocolo}
+El problema es de \textbf{aprendizaje supervisado de clasificación}: en dos de las estrategias se predicen los cuatro niveles del sii (clasificación multiclase con clases ordenadas) y en las otras dos se predice si el menor tiene o no algún nivel de riesgo (clasificación binaria). Las cuatro estrategias siguen exactamente el mismo protocolo, para que sus resultados se puedan comparar:
+
+\begin{itemize}
+\item \textbf{Algoritmos.} Se compararon cuatro algoritmos y una referencia. La \textit{referencia} es un modelo que siempre predice la clase más común (sin riesgo); cualquier modelo útil debe superarla con claridad. La \textit{regresión logística} regularizada es fácil de interpretar y es la que usan Yu et al. \citep{lifestyle_changes} para predecir el riesgo de adicción a internet. El \textit{gradient boosting con histogramas} maneja los vacíos sin imputar y capta relaciones no lineales. El \textit{bosque aleatorio} es robusto y necesita poco ajuste. \textit{XGBoost} es una implementación de gradient boosting con más opciones de regularización, que se ajustó con Optuna por sugerencia de la revisión anterior.
+\item \textbf{Validación cruzada anidada.} El desempeño se mide con 5 particiones estratificadas repetidas 2 veces (10 evaluaciones por modelo). Dentro de cada partición de entrenamiento se hace la búsqueda de hiperparámetros con otra validación de 3 particiones, de modo que el ajuste nunca ve los datos con los que se evalúa.
+\item \textbf{Versión base y versión ajustada.} Cada algoritmo se evalúa dos veces sobre las mismas particiones: con una configuración fija (la de la entrega anterior) y con hiperparámetros escogidos por búsqueda. Para la regresión logística, el gradient boosting y el bosque aleatorio se usó una búsqueda aleatoria de 15 combinaciones (\texttt{RandomizedSearchCV}); para XGBoost se usó \textbf{Optuna}, que en 30 intentos va aprendiendo de los anteriores para escoger el siguiente. Se ajustaron, entre otros, la regularización, la profundidad y el número de árboles, la tasa de aprendizaje y el uso de pesos de clase balanceados.
+\item \textbf{Métricas.} En multiclase la métrica principal es el \textbf{kappa cuadrático ponderado (QWK)}, que tiene en cuenta que los niveles están ordenados (equivocarse por dos niveles pesa más que por uno) y es la métrica de la competencia de Kaggle; además se reportan F1 macro, exactitud, el recall de los niveles 2 y 3 juntos y el recall del nivel 3. En binaria la métrica principal es el \textbf{AUC}, que mide qué tan bien el modelo ordena a los menores con riesgo por encima de los que no lo tienen sin depender de un umbral; además se reportan la exactitud balanceada y el recall, la precisión y el F1 de la clase con riesgo (con umbral de 0,5). Por el desbalance de clases, la exactitud sola no sirve: el modelo de referencia ya acierta el 58~\%.
+\item \textbf{Pruebas pareadas.} Como todos los modelos se evalúan sobre las mismas particiones, sus diferencias se comparan de forma pareada. La \textbf{prueba de McNemar} compara las predicciones de dos modelos sobre los mismos menores (cuántos acierta uno y falla el otro, y al revés), una vez por cada repetición de la validación. La \textbf{prueba de Wilcoxon} compara las métricas de los dos modelos partición por partición. Las dos repeticiones usan a los mismos menores, así que las 10 particiones no son del todo independientes y los valores p de Wilcoxon se deben leer como orientativos.
+\end{itemize}
+
+El código, las tablas completas y todas las figuras están en la carpeta \texttt{Entrega final/modelacion\_4\_familias} del repositorio.
+
+\subsection{Modelación multiclase con todos los datos etiquetados}\label{sec:f1}
+En esta estrategia se predicen los cuatro niveles del sii con los 2.736 menores etiquetados y las 47 variables que quedan después de la preparación (edad, sexo, medidas físicas, aptitud, bioimpedancia, cuestionarios de actividad, sueño y tiempo de pantalla). La Tabla~\ref{tab:f1} muestra los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 1: multiclase con los 2.736 menores etiquetados. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f1}
+\includegraphics[width=\textwidth]{figuras/latex/F1_tabla_resultados.png}
+\end{table}
+
+Todos los modelos superan con claridad a la referencia, que tiene un QWK de 0 aunque acierte el 58~\% de las veces. Sin embargo, los cuatro algoritmos quedan prácticamente empatados: con ajuste, el QWK va de 0,375 (regresión logística) a 0,399 (bosque aleatorio), una diferencia menor que la variación entre particiones ($\pm$0,03 a $\pm$0,05). La prueba de McNemar entre el mejor modelo ajustado (bosque aleatorio) y los otros tres no encuentra diferencias significativas en ninguna de las dos repeticiones (p entre 0,06 y 0,38).
+
+El ajuste de hiperparámetros no mejoró el QWK: el cambio frente a la versión base va de $-$0,007 a $+$0,005 y la prueba de Wilcoxon no encuentra diferencia en ningún algoritmo (p entre 0,63 y 0,92), incluido XGBoost con Optuna (0,390 a 0,394). Lo que sí cambió fue el tipo de error. En el bosque aleatorio, el ajuste bajó la exactitud de 0,564 a 0,534 pero subió el recall de los niveles 2 y 3 de 0,380 a 0,517, y McNemar detecta ese cambio (p $<$ 0,001), aunque el QWK quede igual. En las 10 particiones, la búsqueda escogió pesos de clase balanceados para los cuatro algoritmos, es decir, prefirió darle más peso a los niveles con menos casos.
+
+La regresión logística es la que menos casos moderados y severos deja pasar (recall de los niveles 2 y 3 de 0,61 y del nivel 3 de 0,43), a cambio de la exactitud más baja (0,52). El nivel 3 sigue siendo el más difícil: con 34 casos, unos 7 por partición, su recall cambia entre 0 y 0,86 según la partición. En la matriz de confusión del bosque aleatorio ajustado (Figura~\ref{fig:f1_cm}), el 65~\% de los menores de nivel 3 se predicen como nivel 2, es decir, el modelo los ubica en la parte alta pero no los distingue del nivel moderado; casi ninguno se confunde con el nivel 0.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figuras/F1_matriz_confusion.png}
+\caption{Matriz de confusión del bosque aleatorio ajustado en la estrategia 1 (porcentaje de cada nivel real y, entre paréntesis, número de menores; primera repetición de la validación).}
+\label{fig:f1_cm}
+\end{figure}
+
+En resumen, con estas variables el modelo multiclase alcanza un acuerdo moderado con el sii real (QWK cercano a 0,40), sin diferencias entre algoritmos y sin ganancia por el ajuste. El límite parece estar en la información que traen las variables y no en la configuración de los modelos.
+
+\subsection{Modelación binaria con todos los datos etiquetados}\label{sec:f2}
+En esta estrategia se agrupan los niveles 1, 2 y 3 en una sola clase (``algún nivel de riesgo'', 1.142 menores, 41,7~\%) frente a los menores sin riesgo (1.594, 58,3~\%). La pregunta queda más cerca de lo que haría un tamizaje: decidir a quién vale la pena remitir a una evaluación clínica. La Tabla~\ref{tab:f2} muestra los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 2: binaria con los 2.736 menores etiquetados. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f2}
+\includegraphics[width=\textwidth]{figuras/latex/F2_tabla_resultados.png}
+\end{table}
+
+Los cuatro algoritmos vuelven a quedar empatados, con un AUC ajustado entre 0,755 (bosque aleatorio) y 0,762 (regresión logística). McNemar no encuentra diferencias entre la regresión logística ajustada y los otros tres (p entre 0,35 y 0,92), y la exactitud balanceada queda en 0,69 para todos. Un AUC de 0,76 quiere decir que, al tomar un menor con riesgo y uno sin riesgo, el modelo pone al primero por encima el 76~\% de las veces. Es algo mayor que el 0,72 reportado por Yu et al. \citep{lifestyle_changes} con seis hábitos de vida, aunque los dos resultados no son comparables directamente (otra población, otro cuestionario y otra variable objetivo).
+
+Aquí el ajuste sí mejoró el AUC de forma consistente: la regresión logística y XGBoost mejoran en 9 de 10 particiones (Wilcoxon p = 0,004) y el gradient boosting en 8 de 10 (p = 0,037). Pero la ganancia es de menos de 0,01, así que no cambia la conclusión. Hay además un efecto que hay que tener en cuenta: como el AUC no depende del umbral, la búsqueda no tenía razón para preferir pesos balanceados y los descartó en 7 de 10 particiones en la regresión logística y en XGBoost. Con el umbral de 0,5, el modelo ajustado marca menos menores como ``con riesgo'': en la regresión logística el recall bajó de 0,70 a 0,61 y la precisión subió de 0,62 a 0,65. El modelo ordena igual de bien, pero corta en otro punto. Por eso el umbral es una decisión aparte, que debe escogerse según el uso.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{figuras/F2_matriz_confusion.png}
+\caption{Matriz de confusión de la regresión logística ajustada en la estrategia 2 (umbral de 0,5; primera repetición de la validación).}
+\label{fig:f2_cm}
+\end{figure}
+
+Con la regresión logística ajustada y el umbral de 0,5 (Figura~\ref{fig:f2_cm}), de los 1.142 menores con riesgo se detectan 701 (61~\%) y se dejan pasar 441; de los 1.594 sin riesgo, se marcan por error 389 (24~\%). La versión base, con pesos balanceados, detecta el 70~\% a costa de algunas falsas alarmas más.
+
+\subsection{Modelación multiclase con solo los datos con registro acelerómetro}\label{sec:f3}
+Las estrategias 3 y 4 buscan responder si el acelerómetro vale la pena. Comparar un modelo entrenado con los 996 menores que tienen reloj contra el de los 2.736 no sería justo, porque son otras personas y otro tamaño de muestra. Por eso, con los mismos 996 menores y las mismas particiones, se entrenaron tres versiones que solo cambian las variables:
+
+\begin{itemize}
+\item \textbf{Sin reloj:} las mismas 47 variables de las estrategias 1 y 2.
+\item \textbf{Con reloj:} las 47 más las 7 variables del acelerómetro (54 en total), para saber si el reloj agrega algo a lo que ya se tiene.
+\item \textbf{Solo reloj:} edad, sexo y las 7 variables del acelerómetro, para saber si el reloj por sí solo, sin cuestionarios ni pruebas físicas, sirve para clasificar.
+\end{itemize}
+
+En este grupo el nivel 3 tiene solo 10 menores (unos 2 por partición de prueba), así que su recall no se puede interpretar por sí solo. La Tabla~\ref{tab:f3} muestra los resultados y la Figura~\ref{fig:f3_reloj} compara los tres conjuntos.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 3: multiclase con los 996 menores con acelerómetro, sin reloj, con reloj y solo reloj. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f3}
+\includegraphics[width=0.92\textwidth]{figuras/latex/F3_tabla_resultados.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figuras/F3_efecto_reloj.png}
+\caption{QWK de los modelos ajustados en la estrategia 3 según el conjunto de variables, sobre los mismos 996 menores.}
+\label{fig:f3_reloj}
+\end{figure}
+
+\textbf{Agregar el reloj no mejora el modelo.} Al pasar de ``sin reloj'' a ``con reloj'', el QWK cambia entre $-$0,020 y $+$0,015 según el algoritmo, y Wilcoxon no encuentra diferencia en ninguno (p entre 0,19 y 0,85). McNemar tampoco muestra un efecto consistente: el único resultado significativo (regresión logística, segunda repetición) favorece al modelo sin reloj, y en la primera repetición la dirección es la contraria.
+
+\textbf{El reloj solo es claramente peor.} Con edad, sexo y el reloj, el QWK baja entre 0,03 y 0,09 frente a ``sin reloj''. La caída es significativa en gradient boosting (ninguna de las 10 particiones mejora, Wilcoxon p = 0,002), bosque aleatorio (p = 0,027) y XGBoost (p = 0,037), y McNemar la confirma en la regresión logística y el gradient boosting. Ese modelo sigue superando a la referencia (QWK de 0,23 a 0,30), pero buena parte de eso es la edad: en la entrega anterior, con estos mismos 996 menores, la edad y el sexo solos daban un QWK de 0,28 con regresión logística, prácticamente lo mismo que se obtiene aquí agregando el reloj (0,27 a 0,28).
+
+En este grupo todos los modelos rinden menos que en la estrategia 1 (el mejor QWK es de 0,36 frente a 0,40). Como pasa igual sin reloj, la causa no es el reloj sino que hay menos datos para entrenar y la variación entre particiones es mayor. El ajuste de hiperparámetros tampoco cambió el QWK (Wilcoxon p $\geq$ 0,08 en todos los casos), y el nivel 3 prácticamente no se detecta: en la matriz de confusión del bosque aleatorio ajustado con reloj, los 10 menores de nivel 3 se predicen como nivel 1 (6) o nivel 2 (4).
+
+\subsection{Modelación binaria con solo los datos con registro acelerómetro}\label{sec:f4}
+La última estrategia repite la comparación anterior con la variable objetivo binaria. En los 996 menores con reloj, la clase con algún nivel de riesgo es el 41,5~\%, prácticamente la misma proporción que en los 2.736. La Tabla~\ref{tab:f4} y la Figura~\ref{fig:f4_reloj} muestran los resultados.
+
+\begin{table}[H]
+\centering
+\caption{Estrategia 4: binaria con los 996 menores con acelerómetro, sin reloj, con reloj y solo reloj. Media $\pm$ desviación en 10 particiones.}
+\label{tab:f4}
+\includegraphics[width=0.92\textwidth]{figuras/latex/F4_tabla_resultados.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figuras/F4_efecto_reloj.png}
+\caption{AUC de los modelos ajustados en la estrategia 4 según el conjunto de variables, sobre los mismos 996 menores.}
+\label{fig:f4_reloj}
+\end{figure}
+
+\textbf{Agregar el reloj no cambia nada.} Entre ``sin reloj'' y ``con reloj'' el AUC cambia entre $-$0,004 y $+$0,003; ninguna diferencia es significativa (Wilcoxon p entre 0,28 y 1,00) y McNemar tampoco encuentra diferencias en ninguna repetición (p $\geq$ 0,08). Es el resultado más claro de todo el análisis del acelerómetro.
+
+\textbf{El reloj solo es peor, y de forma muy consistente.} El AUC baja entre 0,04 y 0,07 frente a ``sin reloj'' y la caída ocurre en 9 o 10 de las 10 particiones para los cuatro algoritmos (Wilcoxon p $\leq$ 0,004 en todos). El AUC del reloj solo (0,70 a 0,71) es prácticamente el que se obtiene solo con la edad y el sexo (0,72 en la entrega anterior).
+
+La versión binaria resiste bien la reducción de la muestra: con 996 menores, la regresión logística llega a un AUC de 0,764 sin reloj y 0,765 con reloj, lo mismo que en la estrategia 2 con 2.736 menores (0,762). El multiclase, en cambio, sí perdía al pasar a 996. El ajuste mejoró el AUC de forma consistente en los cuatro algoritmos sin reloj (8 a 10 de 10 particiones, Wilcoxon p $\leq$ 0,02), pero de nuevo en poco: entre 0,008 y 0,018. Con la regresión logística ajustada con reloj y el umbral de 0,5, de los 413 menores con riesgo se detectan 263 (64~\%) y de los 583 sin riesgo se marcan por error 146 (25~\%).
+
+\newpage
+\section{Conclusiones}\label{sec:conclusiones}
+
+\subsection{Comparación de las cuatro estrategias}
+La Tabla~\ref{tab:comparativo} resume el mejor modelo ajustado de cada estrategia y la Figura~\ref{fig:comparativo} los pone lado a lado. Las Tablas~\ref{tab:efecto_ajuste} y~\ref{tab:efecto_reloj} resumen el efecto del ajuste de hiperparámetros y del acelerómetro.
+
+\begin{table}[H]
+\centering
+\caption{Mejor modelo ajustado de cada estrategia y conjunto de variables.}
+\label{tab:comparativo}
+\includegraphics[width=\textwidth]{figuras/latex/comparativo_mejor_por_familia.png}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/comparativo_4_familias.png}
+\caption{Comparación de las cuatro estrategias con los modelos ajustados: QWK en multiclase (izquierda) y AUC en binaria (derecha). La línea punteada es la referencia.}
+\label{fig:comparativo}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Cambio de la métrica principal por el ajuste de hiperparámetros (ajustado $-$ base), con el conjunto sin reloj.}
+\label{tab:efecto_ajuste}
+\includegraphics[width=0.85\textwidth]{figuras/latex/comparativo_efecto_ajuste.png}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Efecto del acelerómetro frente al conjunto sin reloj, con los modelos ajustados y los mismos 996 menores.}
+\label{tab:efecto_reloj}
+\includegraphics[width=0.9\textwidth]{figuras/latex/comparativo_efecto_reloj.png}
+\end{table}
+
+\subsection{Selección del modelo}
+El objetivo del proyecto es una herramienta de tamizaje: identificar a qué menores vale la pena remitir a una evaluación clínica usando datos fáciles de obtener. Por eso, para escoger el modelo se tuvo en cuenta, en este orden, que supere con claridad a la referencia, que no deje pasar casos con riesgo, que no sea peor que las alternativas según las pruebas pareadas y que sea fácil de explicar y de aplicar. Con esos criterios se selecciona:
+
+\begin{itemize}
+\item \textbf{La formulación binaria.} Su AUC es de 0,76 tanto con 2.736 como con 996 menores, mientras que el multiclase baja de 0,40 a 0,36 de QWK al reducir los datos y prácticamente no detecta el nivel 3. Además, la pregunta binaria (remitir o no remitir) es la que importa en un tamizaje.
+\item \textbf{La regresión logística.} Tiene el mejor AUC en las dos estrategias binarias (0,762 y 0,765), McNemar no encuentra que los modelos más complejos sean mejores, y es la más fácil de interpretar, porque cada variable tiene un coeficiente que indica si aumenta o disminuye el riesgo. En el multiclase también es la que más casos de niveles 2 y 3 detecta.
+\item \textbf{Las variables sin acelerómetro.} Con las 47 variables de edad, sexo, medidas físicas, sueño y tiempo de pantalla se obtiene lo mismo que agregando el reloj, sin necesidad de pedirle al menor que lo use durante varios días.
+\item \textbf{Un umbral pensado para el tamizaje.} Con el umbral de 0,5 el modelo detecta entre el 61 y el 66~\% de los menores con riesgo. Para un tamizaje conviene un umbral más bajo, o mantener los pesos de clase balanceados (con los que se detecta el 70~\%), aceptando más falsas alarmas. La elección final del umbral debe acordarse con quien vaya a aplicar la herramienta.
+\end{itemize}
+
+\subsection{Conclusiones generales}
+\begin{enumerate}
+\item \textbf{Respuesta a la pregunta SMART.} Sí es posible clasificar de forma preliminar si un menor está en riesgo de uso problemático de internet a partir de medidas físicas, de comportamiento y de sueño fáciles de obtener, pero con un desempeño moderado: un AUC de 0,76 en la versión binaria y un QWK de 0,40 en la de cuatro niveles. Es suficiente para apoyar la decisión de a quién evaluar, no para diagnosticar.
+\item \textbf{Hipótesis.} Las alteraciones del sueño sí se relacionan con el uso problemático: su asociación con el sii se mantiene al controlar la edad (correlación parcial de 0,24) y, en la importancia por permutación de la entrega anterior, fue una de las tres variables que más usó el modelo, junto con la edad y el tiempo de pantalla. La relación con los indicadores físicos es más débil de lo esperado: la mayor parte de su asociación con el sii se explica por la edad, y el acelerómetro no agregó información.
+\item \textbf{El modelo simple es tan bueno como los complejos.} En las cuatro estrategias los algoritmos quedan empatados dentro de la variación entre particiones, y McNemar no encuentra diferencias entre el mejor y los demás.
+\item \textbf{El ajuste de hiperparámetros aporta poco.} En multiclase no cambia el QWK y en binaria mejora el AUC en menos de 0,02. Lo que más cambia con el ajuste es el tipo de error (más recall a cambio de menos exactitud), no el desempeño global.
+\item \textbf{El acelerómetro, resumido por promedios, no vale la pena.} No mejora a los modelos que ya tienen las demás variables y, por sí solo, rinde menos y aporta poco más que la edad.
+\item \textbf{El nivel más severo es el más difícil.} Con 34 casos, el nivel 3 se confunde casi siempre con el nivel 2: los modelos lo ubican en la parte alta, pero no lo distinguen.
+\end{enumerate}
+
+\subsection{Limitaciones y trabajo futuro}
+\begin{itemize}
+\item Todos los resultados salen de validación cruzada sobre una sola base (Healthy Brain Network); no se contó con un conjunto de prueba externo con etiquetas.
+\item El sueño y el tiempo de pantalla son reportes del menor o de su familia, y el tiempo de pantalla está muy cerca de lo que se quiere predecir.
+\item El acelerómetro se resumió con promedios por franja horaria. Otras formas de resumirlo (variabilidad del movimiento, regularidad del sueño, patrones por hora) podrían tener información que aquí no se captó.
+\item Los 1.224 menores sin sii no se usaron. Asignarles una etiqueta con aprendizaje no supervisado sería una estimación y no un sii real, por lo que se deja como trabajo futuro con la debida validación.
+\item La elección del umbral de decisión se dejó planteada; definirla requiere conocer el contexto en que se aplicaría el tamizaje.
+\end{itemize}
+
+\subsection{Consideraciones éticas}
+Los modelos trabajan con datos de menores de edad y su resultado es una estimación de riesgo, no un diagnóstico. Una clasificación de ``riesgo'' no debe usarse para etiquetar a un menor ni para tomar decisiones sobre él sin la evaluación de un profesional. Con un recall cercano al 65~\% y una precisión cercana al 65~\%, uno de cada tres menores con riesgo no sería detectado y cerca de una de cada tres alertas sería una falsa alarma; por eso la herramienta solo tiene sentido como apoyo para priorizar evaluaciones, nunca como sustituto de ellas.
+
+
+\newpage
+\bibliographystyle{unsrtnat} % Ordena las referencias por aparición (1, 2, 3...)
+\bibliography{../archivo_bibtex} 
+
+\end{document}

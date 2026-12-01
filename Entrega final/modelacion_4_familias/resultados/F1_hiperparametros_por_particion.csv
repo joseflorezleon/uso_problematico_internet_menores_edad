@@ -1,0 +1,41 @@
+Familia,Conjunto,Modelo,Partición,C,class_weight,l2_regularization,learning_rate,max_depth,max_iter,min_samples_leaf,n_estimators,max_features,subsample,colsample_bytree,min_child_weight,reg_lambda,reg_alpha,gamma,pesos_balanceados
+F1,Sin reloj,Regresión logística,0,0.679657809075816,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,0,,balanced,1.382623217936987,0.018187859051288217,6.0,100.0,40.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,0,,balanced_subsample,,,6.0,,10.0,400.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,0,,,,0.011975026172751247,8.0,,,450.0,,0.7643122220011963,0.43600344377079026,7.611523203517202,0.03816001156687746,0.001989861952727489,2.3470942825532473,True
+F1,Sin reloj,Regresión logística,1,0.8609802417157011,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,1,,balanced,0.0038857150268086223,0.010343882057475417,6.0,400.0,80.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,1,,balanced_subsample,,,6.0,,5.0,400.0,0.3,,,,,,,
+F1,Sin reloj,XGBoost,1,,,,0.11509025972391917,7.0,,,350.0,,0.8539886436120115,0.7745308004247661,1.830877364848169,0.0011569713476721239,2.6673448143695824,0.9325277127573184,True
+F1,Sin reloj,Regresión logística,2,0.05135776127610299,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,2,,balanced,0.015328642994977756,0.021593473909614167,3.0,400.0,20.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,2,,balanced_subsample,,,6.0,,2.0,200.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,2,,,,0.014709558729325702,4.0,,,350.0,,0.6871595477386097,0.9744832414407504,16.87825654181248,3.3674187413197743,0.3851609503463898,1.0691240606530428,True
+F1,Sin reloj,Regresión logística,3,0.3597464299613821,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,3,,balanced,0.9268650620470615,0.01440912297199048,3.0,200.0,80.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,3,,balanced,,,12.0,,2.0,200.0,0.3,,,,,,,
+F1,Sin reloj,XGBoost,3,,,,0.05785880609940719,8.0,,,400.0,,0.81517775842183,0.9827181513187646,1.7715410805286518,0.002258276738326034,0.17943913627932676,3.546397750904277,True
+F1,Sin reloj,Regresión logística,4,0.0039942518664295955,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,4,,balanced,9.093797913748736,0.08613939820813048,4.0,100.0,10.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,4,,balanced_subsample,,,6.0,,5.0,400.0,0.3,,,,,,,
+F1,Sin reloj,XGBoost,4,,,,0.0981689170815603,8.0,,,100.0,,0.6367520822696525,0.5334935718717441,7.297255817710877,0.0010817715954716646,1.5890225949557826,2.2204990450737068,True
+F1,Sin reloj,Regresión logística,5,0.009696109850048271,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,5,,balanced,4.931378091346416,0.029851583249213685,3.0,200.0,80.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,5,,balanced_subsample,,,6.0,,2.0,200.0,0.3,,,,,,,
+F1,Sin reloj,XGBoost,5,,,,0.08186377138027458,8.0,,,350.0,,0.9916234426024841,0.9133492057177536,18.706410500919873,0.007764186936735239,0.004285260564559194,4.0170164569539955,True
+F1,Sin reloj,Regresión logística,6,0.2349511829057921,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,6,,balanced,4.246994341544482,0.011996916101605573,4.0,400.0,20.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,6,,balanced_subsample,,,12.0,,20.0,400.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,6,,,,0.16883356171475147,2.0,,,250.0,,0.8977470071497354,0.6101022798782821,4.27152770011568,0.19757332798312066,0.01298557016797844,1.398939504862422,True
+F1,Sin reloj,Regresión logística,7,4.664580195669544,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,7,,balanced,1.9642870824483338,0.05479885121442198,6.0,100.0,80.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,7,,balanced_subsample,,,12.0,,10.0,200.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,7,,,,0.010767298387514961,7.0,,,500.0,,0.7192812364961201,0.9304375259524774,3.35604899223731,1.916505355758196,0.5569545634503354,0.9726409984378256,True
+F1,Sin reloj,Regresión logística,8,0.4846931042915336,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,8,,balanced,5.544359043834073,0.017686949044096435,6.0,200.0,80.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,8,,balanced_subsample,,,12.0,,10.0,200.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,8,,,,0.10517508126527683,8.0,,,350.0,,0.7288824813074528,0.8105536617195804,16.21606120483878,0.007818747914356022,0.08161544963272163,4.8181428521029375,True
+F1,Sin reloj,Regresión logística,9,0.07386095205547472,balanced,,,,,,,,,,,,,,
+F1,Sin reloj,Gradient boosting,9,,balanced,0.06765388290323038,0.01659671421790783,4.0,200.0,10.0,,,,,,,,,
+F1,Sin reloj,Bosque aleatorio,9,,balanced_subsample,,,8.0,,10.0,200.0,0.5,,,,,,,
+F1,Sin reloj,XGBoost,9,,,,0.015584001032876773,7.0,,,200.0,,0.79309445533597,0.5037162368399479,3.3544426169601076,0.09443728966059993,1.1000672219315735,0.4498416589065323,True

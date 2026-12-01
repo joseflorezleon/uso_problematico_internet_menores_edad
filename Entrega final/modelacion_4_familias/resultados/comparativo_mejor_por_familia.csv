@@ -1,0 +1,9 @@
+Familia,Objetivo,Menores,Variables,Mejor modelo (ajustado),Métrica,Valor,Referencia,Recall,Exactitud
+F1,Multiclase,2.736,Sin reloj,Bosque aleatorio,QWK,"0,399 ± 0,025","0,0","0,517 (niv. 2 y 3)","0,534"
+F2,Binaria,2.736,Sin reloj,Regresión logística,AUC,"0,762 ± 0,015","0,5","0,605 (clase 1)","0,685 (bal.)"
+F3,Multiclase,996,Sin reloj,Bosque aleatorio,QWK,"0,358 ± 0,062","0,0","0,456 (niv. 2 y 3)","0,527"
+F3,Multiclase,996,Con reloj,Bosque aleatorio,QWK,"0,350 ± 0,056","0,0","0,398 (niv. 2 y 3)","0,541"
+F3,Multiclase,996,Solo reloj,Bosque aleatorio,QWK,"0,299 ± 0,051","0,0","0,439 (niv. 2 y 3)","0,515"
+F4,Binaria,996,Sin reloj,Regresión logística,AUC,"0,764 ± 0,040","0,5","0,622 (clase 1)","0,683 (bal.)"
+F4,Binaria,996,Con reloj,Regresión logística,AUC,"0,765 ± 0,048","0,5","0,663 (clase 1)","0,697 (bal.)"
+F4,Binaria,996,Solo reloj,Regresión logística,AUC,"0,713 ± 0,058","0,5","0,662 (clase 1)","0,663 (bal.)"
