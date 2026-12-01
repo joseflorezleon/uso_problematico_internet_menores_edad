@@ -50,6 +50,9 @@
 
 %cronograma
 \usepackage{pgfgantt}
+%tablas
+ \usepackage{booktabs}
+ \usepackage{tabularx}
 
 % --- Datos del Documento ---
 \title{Estudio de clasificación de uso inadecuado del internet como un problema de adicción por medio de parámetros fácilmente medibles}
@@ -565,6 +568,33 @@ Teniendo en cuenta la naturaleza de los datos estudiada anteriormente, que inclu
 \end{itemize}
 
 Es importante resaltar que el objetivo de la reclasificación en una forma binaria es atacar el desbalance de clases encontrado en el análisis exploratorio de datos. Con esta aproximación la clase 0 incluiría el $58.3\%$ de los datos y la clase 1 el $41.7\%$, si bien las clases permanecen desbalanceadas es posible utilizando esta estrategia diferenciar con mayor exito ambas clases frente a la aproximación inicial multiclase. Igualmente, debido a que los registros que incluyen información por el acelerometro es de menos de la tercera parte de la muestra, al evaluar la totaliadad no es posible realizar ningún nivel de imputación apropiada para tal cantidad de información, por ello se considera una mejor estrategia para evaluar si efectivamente la información proporsionada por el acelerómetro incrementa la capacidad de clasificación: evaluar únicamente la muestra que posee dicha información. En caso que los resultados superen a los del modelo total sería posible resaltar la importancia del uso de este dispositivo para mejorar la calidad de los datos.
+
+Utilizaremos los modelos de aprendizaje supervisado: XgBoost, random forest y regresión logística en cada caso. Y evaluaremos utilizando métricas derivadas de la matriz de confusión como el F1-score y recall sobre cada clase.
+
+
+\subsection{Procesamiento de datos a través de un pipeline}
+Para realizar el preprocesamiento de los datos, teniendo en cuenta datos faltantes y ruido identificado en el análisis exploratorio, se realizaron los siguientes pasos dentro de un pipeline:
+\begin{table}[htbp]
+\centering
+\caption{Pasos dentro del \textit{pipeline} (se repite en cada partición)}
+\label{tab:pasos_pipeline}
+\renewcommand{\arraystretch}{1.3} % Da un poco más de espacio vertical entre filas
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\toprule
+\textbf{Paso} & \textbf{Qué hace} & \textbf{Qué aprende del entrenamiento} & \textbf{En qué modelos} \\ 
+\midrule
+1. Imputar & Rellena cada vacío con la mediana de esa variable & La mediana de cada variable & Regresión logística y random forest \\ 
+\addlinespace
+2. Indicador de faltante & Agrega una columna 0/1 por cada variable con vacíos, que marca si el dato faltaba & Qué variables tienen vacíos & Regresión logística y random forest \\ 
+\addlinespace
+3. Escalar & Pone todas las variables en la misma escala (media 0, desviación 1) & La media y la desviación de cada variable & Solo regresión logística \\ 
+\addlinespace
+4. Modelo & Entrena el clasificador & Los coeficientes o los árboles & Todos \\ 
+\bottomrule
+\end{tabularx}
+\end{table} 
+
+Es necesario especificar que las transformaciones que aprenden de los datos (imputación por mediana, indicadores de dato faltante y escalado) se incluyeron dentro de un pipeline junto con el modelo. Este pipeline completo es el que recibe la validación cruzada, de modo que en cada partición la mediana, la media y la desviación se calculan únicamente con los datos de entrenamiento y luego se aplican a los de prueba. Como evidencia, la Tabla X compara la mediana usada por el imputador con la del entrenamiento, la de la prueba y la de todos los datos: coincide siempre con la del entrenamiento y cambia entre particiones, lo que muestra que los datos de prueba no intervienen en la imputación. Los modelos basados en gradient boosting y XGBoost no requieren imputación, ya que manejan los valores faltantes de forma nativa. Las reglas que no aprenden de los datos, como descartar las columnas del PCIAT o marcar como vacíos los valores imposibles, se aplicaron antes de la partición.
 
 \subsection{Modelación multiclase con todos los datos etiquetados}
 \subsection{Modelación binaria con todos los datos etiquetados}
